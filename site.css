@@ -119,6 +119,14 @@
 .article-thumbnail { margin: 0; }
 .article-thumbnail img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; background: var(--panel); }
 .article-thumbnail figcaption { margin-top: 5px; color: var(--soft); font: .75rem/1.3 var(--ui); }
+.recent-research-grid .article-card { display: grid; gap: 12px; }
+.recent-research-grid .article-thumbnail { order: -1; max-width: none; }
+@media (min-width: 701px) {
+  .recent-research-grid { row-gap: 12px; }
+  .recent-research-grid .article-card { grid-row: span 2; grid-template-rows: subgrid; }
+  .recent-research-grid .article-thumbnail { grid-row: 1; }
+  .recent-research-grid .article-card > div { grid-row: 2; }
+}
 .library-empty { border-top: 1px solid var(--hair); padding-top: 16px; }
 .research-reference {
   margin-top: 24px;
