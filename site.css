@@ -16,7 +16,7 @@
 .tree-feature-copy h2 { font-size: clamp(2.3rem, 4.4vw, 3.4rem); margin-bottom: 6px; }
 .tree-feature-copy p { max-width: 35ch; margin: 0 0 16px; color: var(--soft); line-height: 1.4; }
 .tree-feature-action { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); font: 600 .96rem/1.4 var(--ui); }
-.tree-feature-action span { font-size: 1.3em; }
+.tree-feature-action svg { width: 18px; height: 18px; flex: none; }
 .tree-feature-link:hover { border-color: var(--navy); background: #edf2f9; }
 .tree-feature-link:hover .tree-feature-action { text-decoration: underline; }
 .tree-feature-art {
