@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Explore four branches of the Strehlke family tree with historical portraits and links to the records.">
+  <title>Family Tree | Strehlke Family History</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site-nav.css">
+  <link rel="stylesheet" href="family-tree.css">
+  <script src="family-tree.js" defer></script>
+</head>
+<body class="tree-page">
+  <nav class="family-nav" aria-label="Main navigation"><div class="family-nav-inner"><a class="family-nav-brand" href="index.html">Strehlke Family History</a><div class="family-nav-links"><a href="index.html">Home</a><a href="index.html#lines">Family lines</a><a href="family-tree.html" aria-current="page">Family tree</a><a href="articles.html">Research articles</a></div></div></nav>
+  <main class="tree-app" id="tree-app" aria-labelledby="tree-title">
+    <header class="tree-header">
+      <div>
+        <p class="kicker">An atlas of our family</p>
+        <h1 id="tree-title">The Family Tree</h1>
+        <p class="tree-intro">Follow four branches through the people and records that connect them.</p>
+      </div>
+      <div class="tree-search" id="tree-search" hidden>
+        <label class="tree-sr" for="tree-query">Find a person</label>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg>
+        <input id="tree-query" type="search" role="combobox" aria-autocomplete="list" aria-controls="tree-results" aria-expanded="false" aria-describedby="tree-search-status" placeholder="Find a person…" autocomplete="off" maxlength="80">
+        <ul class="tree-results" id="tree-results" role="listbox" aria-label="People matching your search" hidden></ul>
+        <p class="tree-sr" id="tree-search-status" role="status"></p>
+      </div>
+    </header>
+
+    <div class="tree-branches" id="tree-branches" role="group" aria-label="Family branches" hidden></div>
+    <div class="tree-workspace" id="tree-workspace">
+      <div class="tree-stage" id="tree-stage" hidden>
+        <div class="tree-viewport" id="tree-viewport" role="region" tabindex="0" aria-label="Interactive family tree" aria-describedby="tree-help">
+          <div class="tree-world" id="tree-world"></div>
+        </div>
+        <div class="tree-guide" aria-hidden="true"><span>Younger</span><span>Older&nbsp; →</span></div>
+        <div class="tree-tools" role="group" aria-label="Tree view controls">
+          <button type="button" data-action="out" aria-label="Zoom out" title="Zoom out (−)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+          </button>
+          <output id="tree-zoom" aria-label="Zoom level" aria-live="off">100%</output>
+          <button type="button" data-action="in" aria-label="Zoom in" title="Zoom in (+)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+          </button>
+          <button type="button" data-action="fit" aria-label="Fit tree to view" title="Fit tree to view (0)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M9 12h6"/></svg>
+          </button>
+          <button type="button" data-action="full" aria-label="Enter fullscreen" title="Enter fullscreen" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </button>
+        </div>
+        <p class="tree-sr" id="tree-help">Drag to move or use the arrow keys on the canvas. Pinch or use Control or Command and scroll to zoom. Use Tab to reach a card, then use arrow keys to move between relatives. Press Enter to open a person’s details.</p>
+      </div>
+      <aside class="tree-detail" id="tree-detail" aria-labelledby="tree-person-heading" hidden>
+        <button class="tree-close" id="tree-close" type="button" aria-label="Close person details" title="Close details">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="tree-detail-content" id="tree-detail-content"></div>
+      </aside>
+      <div class="tree-message" id="tree-message" role="status">
+        <p id="tree-message-text">Loading the family tree…</p>
+        <button type="button" id="tree-retry" hidden>Try again</button>
+        <noscript><style>#tree-message-text{display:none}</style><p>Enable JavaScript to use the explorer, or <a href="index.html#lines">browse the family lines</a>.</p></noscript>
+      </div>
+    </div>
+    <footer class="tree-footer">
+      <span class="tree-hint tree-hint-desktop">Drag to move <span>·</span> Ctrl / ⌘ + scroll to zoom <span>·</span> Click a person for details</span>
+      <span class="tree-hint tree-hint-touch">Drag to move <span>·</span> Pinch to zoom <span>·</span> Tap a person</span>
+      <span class="tree-key"><span><i></i>Father</span><span><i></i>Mother</span><span><i class="tree-key-uncertain"></i>Uncertain</span></span>
+      <span class="tree-count" id="tree-count"></span>
+    </footer>
+    <p class="tree-sr" id="tree-announcement" role="status"></p>
+  </main>
+</body>
+</html>
