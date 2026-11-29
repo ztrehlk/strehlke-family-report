@@ -24,6 +24,7 @@
     record: 'Stated in a record',
     published: 'Supported by published research',
     tree: 'Stated in the family tree',
+    family: 'Stated in the family tree',
     probable: 'Probable',
     uncertain: 'Uncertain',
     private: 'Private connection'
@@ -34,9 +35,11 @@
   const memberBranches = new Map();
   const childrenOf = new Map();
   const parentRoles = new Map();
+  const spousesOf = new Map();
   const camera = { x: 0, y: 0, scale: 1 };
   let area = { width: 0, height: 0 };
   let paintFrame = 0;
+  let framing = null;
 
   function el(tag, className, content) {
     const item = document.createElement(tag);
@@ -54,7 +57,10 @@
   function avatar(person, large = false) {
     const item = el('span', large ? 'tree-avatar' : 'tree-avatar av');
     const silhouette = svg('svg', { viewBox: '0 0 40 40', 'aria-hidden': 'true' });
-    silhouette.append(svg('use', { href: parentRoles.get(person.id) === 'mother' ? '#av-f' : '#av-m' }));
+    const role = parentRoles.get(person.id);
+    if (role) silhouette.append(svg('use', { href: role === 'mother' ? '#av-f' : '#av-m' }));
+    else silhouette.append(svg('circle', { cx: 20, cy: 16, r: 7, fill: 'currentColor' }),
+      svg('path', { d: 'M5 40v-2a15 15 0 0 1 30 0v2z', fill: 'currentColor' }));
     item.append(silhouette);
     if (person.portrait) {
       const img = el('img');
@@ -85,6 +91,14 @@
     memberBranches.clear();
     childrenOf.clear();
     parentRoles.clear();
+    spousesOf.clear();
+    for (const [first, second] of data.spouses || []) {
+      for (const [id, partner] of [[first, second], [second, first]]) {
+        const spouses = spousesOf.get(id) || [];
+        spouses.push(partner);
+        spousesOf.set(id, spouses);
+      }
+    }
     for (const branch of data.branches) branchIndex(branch, branch.root);
     for (const person of data.people) {
       for (const [role, link] of Object.entries(person.parents || {})) {
@@ -120,12 +134,28 @@
     }
 
     const root = build(branch ? branch.root : data.root, 0);
+    const present = branch ? [root.person.id] : data.presentGeneration || [data.root];
+    const homeIndex = present.indexOf(root.person.id);
+    const row = present.flatMap((id, index) => {
+      const spouses = branch ? [] : spousesOf.get(id) || [];
+      return index < homeIndex ? [...spouses, id] : [id, ...spouses];
+    });
+    const rootIndex = row.indexOf(root.person.id);
+    // Give siblings their own cards while sharing the focal person's ancestry.
+    generations[0] = row.map((id, index) => {
+      const x = (index - rootIndex) * card.column;
+      if (id === root.person.id) {
+        root.x = x;
+        return root;
+      }
+      return { person: people.get(id), depth: 0, x, y: 0, parents: present.includes(id) ? root.parents : [] };
+    });
     const groupSpacing = card.column + 14;
     for (const generation of generations) {
       // Center parents over their child. Pack overlapping families together within the row.
       const groups = [];
       for (const node of generation) {
-        if (!node.parents.length) continue;
+        if (!node.parents.length || (node.depth === 0 && node !== root)) continue;
         const width = (node.parents.length - 1) * card.column;
         const group = { start: node.x - width / 2, width, families: [node.parents] };
         while (groups.length && groups.at(-1).start + groups.at(-1).width + groupSpacing > group.start) {
@@ -165,13 +195,32 @@
   function draw(branch) {
     graph = layout(branch);
     const unique = new Set(graph.nodes.map(node => node.person.id));
-    const historical = [...unique].filter(id => !people.get(id).private).length;
-    byId('tree-count').textContent = historical + ' historical people · ' + graph.generations.length + ' generations';
+    const visible = [...unique].filter(id => !people.get(id).private).length;
+    byId('tree-count').textContent = visible + ' people · ' + graph.generations.length + ' generations';
     const edges = svg('svg', {
       class: 'tree-edges', width: graph.width, height: graph.height, 'aria-hidden': 'true'
     });
     const layer = document.createDocumentFragment();
     layer.append(edges);
+    const row = graph.generations[0];
+    const present = row.filter(node => node.parents.length);
+    if (present.length > 1) {
+      const jointY = graph.root.y - 9;
+      const middle = node => node.x + card.width / 2;
+      edges.append(svg('path', { class: 'tree-edge', d: 'M' + middle(present[0]) + ' ' + jointY + 'H' + middle(present.at(-1)) }));
+      for (const node of present) {
+        if (node === graph.root) continue;
+        node.stem = svg('path', { class: 'tree-edge', d: 'M' + middle(node) + ' ' + jointY + 'V' + node.y });
+        edges.append(node.stem);
+      }
+    }
+    for (const [first, second] of data.spouses || []) {
+      const couple = row.filter(node => node.person.id === first || node.person.id === second);
+      if (couple.length !== 2) continue;
+      const [left, right] = couple;
+      const y = left.y + card.height / 2;
+      edges.append(svg('path', { class: 'tree-marriage', d: 'M' + (left.x + card.width) + ' ' + y + 'H' + right.x }));
+    }
     for (const node of graph.nodes) {
       const { person, x, y } = node;
       const color = node.family?.color;
@@ -213,11 +262,12 @@
       const button = el('button', 'gc tree-node');
       if (node === graph.root) button.classList.add('root');
       if (person.private) button.classList.add('is-private');
-      else button.classList.add(parentRoles.get(person.id) === 'mother' ? 'f' : 'm');
+      else if (parentRoles.has(person.id)) button.classList.add(parentRoles.get(person.id) === 'mother' ? 'f' : 'm');
       button.type = 'button';
       button.tabIndex = -1;
       button.dataset.person = person.id;
       button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-haspopup', 'dialog');
       button.setAttribute('aria-controls', detail.id);
       button.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + card.width + 'px;height:' + card.height + 'px';
       button.append(avatar(person), el('span', 'nm', person.name));
@@ -225,7 +275,7 @@
       if (sub) button.append(el('span', 'dt', sub));
       button.addEventListener('click', event => {
         if (event.detail && performance.now() < ignoreClicksUntil) return;
-        navigate(activeBranch, person.id, { node, focus: !event.detail, preserve: true });
+        navigate(activeBranch, person.id, { node, preserve: true });
       });
       button.addEventListener('focus', () => {
         setTabStop(node);
@@ -285,15 +335,18 @@
   }
 
   function measure(preserve = true) {
-    const sheet = mobile.matches && !detail.hidden ? detail.offsetHeight : 0;
-    stage.style.setProperty('--tree-sheet-height', sheet + 'px');
-    const next = { width: viewport.clientWidth, height: Math.max(1, viewport.clientHeight - sheet) };
+    const next = { width: viewport.clientWidth, height: viewport.clientHeight };
     const dx = (next.width - area.width) / 2, dy = (next.height - area.height) / 2;
     area = next;
-    if (preserve && graph && (dx || dy)) move(camera.x + dx, camera.y + dy);
+    if (preserve && graph && (dx || dy)) {
+      if (framing === 'overview') overview();
+      else if (framing === 'fit') fit();
+      else move(camera.x + dx, camera.y + dy);
+    }
   }
 
   function setScale(value, x = area.width / 2, y = area.height / 2, oldX = x, oldY = y) {
+    framing = null;
     const next = Math.min(limits.max, Math.max(minimumScale(), value));
     const ratio = next / camera.scale;
     camera.scale = next;
@@ -317,6 +370,7 @@
   }
 
   function fit() {
+    framing = 'fit';
     frame(0, 0, graph.width, graph.height);
   }
 
@@ -329,6 +383,7 @@
   }
 
   function reveal(node, vertical = .5) {
+    framing = null;
     const readable = mobile.matches ? .8 : .92;
     camera.scale = Math.max(readable, camera.scale);
     move(area.width / 2 - (node.x + card.width / 2) * camera.scale,
@@ -349,6 +404,7 @@
         reveal(graph.root, .71);
       }
     }
+    framing = 'overview';
   }
 
   function sourceLink(key, className, label) {
@@ -374,7 +430,7 @@
       button.type = 'button';
       button.append(el('span', '', people.get(link.id).name), el('small', '',
         (link.role ? link.role + ' · ' : '') + grades[link.evidence]));
-      button.addEventListener('click', () => navigate(activeBranch, link.id, { focus: true }));
+      button.addEventListener('click', () => navigate(activeBranch, link.id));
       row.append(button);
       if (link.source) {
         const label = link.evidence === 'tree' ? 'Research' : 'Source';
@@ -386,7 +442,7 @@
     return section;
   }
 
-  function showDetails(node, focus) {
+  function showDetails(node) {
     const person = node.person;
     const intro = el('div', 'tree-person-intro');
     intro.append(el('p', 'eyebrow', node.family?.label || 'Family tree'), avatar(person, true));
@@ -406,13 +462,20 @@
     if (!activeBranch && node.family) {
       const open = el('button', 'tree-open-branch', 'Explore this branch →');
       open.type = 'button';
-      open.addEventListener('click', () => navigate(node.family, person.id, { focus: true }));
+      open.addEventListener('click', () => navigate(node.family, person.id));
       detailContent.append(open);
     }
     const parents = roles.filter(role => person.parents?.[role]).map(role => ({
       ...person.parents[role], role: role === 'father' ? 'Father' : 'Mother'
     }));
     if (parents.length) detailContent.append(relativeList('Parents', parents));
+    const spouses = spousesOf.get(person.id);
+    if (spouses?.length) detailContent.append(relativeList('Spouse', spouses.map(id => ({ id, evidence: 'family' }))));
+    const present = data.presentGeneration || [];
+    if (present.length > 1 && present.includes(person.id)) {
+      const siblings = present.filter(id => id !== person.id).map(id => ({ id, evidence: 'family' }));
+      detailContent.append(relativeList('Siblings', siblings));
+    }
     const children = childrenOf.get(person.id);
     if (children?.length) detailContent.append(relativeList('Children in this tree', children));
     if (person.sources?.length) {
@@ -426,20 +489,16 @@
       section.append(list);
       detailContent.append(section);
     }
-    detail.hidden = false;
+    if (!detail.open) detail.showModal();
     detail.scrollTop = 0;
-    if (focus) heading.focus({ preventScroll: true });
+    heading.focus({ preventScroll: true });
   }
 
   function dismiss() {
-    if (!selected) return;
-    const previous = activeNode;
-    navigate(activeBranch, null, { preserve: true });
-    previous?.button.focus({ preventScroll: true });
+    if (selected) navigate(activeBranch, null, { preserve: true });
   }
 
   function navigate(requestedBranch, id, options = {}) {
-    const oldFocusWasInDetails = detail.contains(document.activeElement);
     let branch = requestedBranch?.id ? requestedBranch : null;
     let changed = !graph || branch !== activeBranch;
     if (changed) {
@@ -463,14 +522,19 @@
     }
     const previous = selected;
     selected = node?.person || null;
-    if (node) showDetails(node, options.focus || oldFocusWasInDetails);
-    else detail.hidden = true;
+    if (node) showDetails(node);
+    else if (detail.open) {
+      const returnTo = activeNode.button;
+      detail.addEventListener('close', () => {
+        if (!detail.open) returnTo.focus({ preventScroll: true });
+      }, { once: true });
+      detail.close();
+    }
     measure(!changed);
     highlight(node);
     if (node && (changed || options.resetZoom)) camera.scale = mobile.matches ? .84 : 1;
     if (node && (!options.preserve || changed || !inView(node))) reveal(node);
     else if (!node && (!options.preserve || changed)) overview();
-    if (!node && oldFocusWasInDetails) activeNode.button.focus({ preventScroll: true });
 
     for (const control of branches.children) {
       control.setAttribute('aria-pressed', String(control.dataset.branch === (activeBranch?.id || '')));
@@ -497,12 +561,18 @@
 
   window.addEventListener('hashchange', fromURL);
   byId('tree-close').addEventListener('click', dismiss);
+  detail.addEventListener('cancel', event => {
+    event.preventDefault();
+    dismiss();
+  });
+  detail.addEventListener('click', event => {
+    if (event.target !== detail || event.detail === 0) return;
+    const { left, right, top, bottom } = detail.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dismiss();
+  });
   new ResizeObserver(() => {
     if (graph) measure();
   }).observe(viewport);
-  new ResizeObserver(() => {
-    if (graph && mobile.matches) measure();
-  }).observe(detail);
   const nav = document.querySelector('.family-nav');
   new ResizeObserver(() => {
     app.style.setProperty('--tree-nav-height', nav.offsetHeight + 'px');
@@ -574,7 +644,7 @@
     query.value = '';
     hideResults();
     byId('tree-search-status').textContent = '';
-    navigate(activeBranch, person.id, { focus: true, resetZoom: true });
+    navigate(activeBranch, person.id, { resetZoom: true });
   }
 
   query.addEventListener('input', searchForPeople);
@@ -646,9 +716,11 @@
       setScale(camera.scale * next.distance / pinch.distance, next.x, next.y, pinch.x, pinch.y);
       pinch = next;
     } else if (isDragging) {
+      framing = null;
       move(camera.x + current.x - previous.x, camera.y + current.y - previous.y);
     } else if (Math.hypot(current.x - dragOrigin.x, current.y - dragOrigin.y) > 5) {
       capturePointers();
+      framing = null;
       move(camera.x + current.x - dragOrigin.x, camera.y + current.y - dragOrigin.y);
     }
   });
@@ -681,6 +753,7 @@
       const delta = Math.max(-380, Math.min(380, event.deltaY * unit));
       setScale(camera.scale * Math.exp(-delta * .0025), x, y);
     } else {
+      framing = null;
       const dx = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
       const dy = event.shiftKey && !event.deltaX ? 0 : event.deltaY;
       move(camera.x - dx * unit, camera.y - dy * unit);
@@ -705,6 +778,7 @@
           : generation[index + (key === 'ArrowLeft' ? -1 : 1)];
         next?.button.focus({ preventScroll: true });
       } else {
+        framing = null;
         const step = event.shiftKey ? 150 : 55;
         const dx = key === 'ArrowLeft' ? step : key === 'ArrowRight' ? -step : 0;
         const dy = key === 'ArrowUp' ? step : key === 'ArrowDown' ? -step : 0;
@@ -715,9 +789,6 @@
     else if (key === '0') fit();
     else return;
     event.preventDefault();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !detail.hidden && !event.defaultPrevented) dismiss();
   });
   zoomIn.addEventListener('click', () => setScale(camera.scale * 1.25));
   zoomOut.addEventListener('click', () => setScale(camera.scale / 1.25));
@@ -748,7 +819,7 @@
     message.hidden = false;
     retry.hidden = true;
     try {
-      const response = await fetch('family-tree.json');
+      const response = await fetch(app.dataset.treeSource);
       if (!response.ok) throw new Error('Request failed');
       data = await response.json();
       if (data.version !== 1 || !Array.isArray(data.people)) throw new Error('Unsupported tree data');
@@ -758,7 +829,8 @@
       fromURL();
     } catch {
       data = graph = null;
-      stage.hidden = branches.hidden = search.hidden = detail.hidden = true;
+      if (detail.open) detail.close();
+      stage.hidden = branches.hidden = search.hidden = true;
       message.hidden = false;
       text.textContent = 'The family tree couldn’t load. Please try again.';
       retry.hidden = false;

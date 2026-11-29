@@ -1,6 +1,8 @@
 {
   "version": 1,
   "root": "present",
+  "presentGeneration": ["nicholas-strehlke", "marcus-strehlke", "present", "shannon-strehlke", "serena-strehlke"],
+  "spouses": [["nicholas-strehlke", "sade-san-a-jong"], ["shannon-strehlke", "scott-dreier"]],
   "branches": [
     {"id":"strehlke","label":"Strehlke · Whitehouse","root":"george-jr","color":"#1d3a66"},
     {"id":"bonando","label":"Bonando · Sarni","root":"private-grandparent","color":"#3f7fbf"},
@@ -37,11 +39,17 @@
     "terhune": {"title":"Bergen County Historical Society, Terhune family files","url":"john-banta-mother.html#n39"}
   },
   "people": [
-    {"id":"present","name":"Present generation","private":true,"parents":{"father":{"id":"paternal","evidence":"private"},"mother":{"id":"maternal","evidence":"private"}}},
-    {"id":"paternal","name":"Paternal side","private":true,"parents":{"father":{"id":"george-jr","evidence":"private"},"mother":{"id":"private-grandparent","evidence":"private"}}},
-    {"id":"maternal","name":"Maternal side","private":true,"parents":{"father":{"id":"donald-johnson","evidence":"private"},"mother":{"id":"sally-callely","evidence":"private"}}},
+    {"id":"present","name":"Alexander Strehlke","living":true,"parents":{"father":{"id":"paternal","evidence":"family"},"mother":{"id":"maternal","evidence":"family"}}},
+    {"id":"nicholas-strehlke","name":"Nicholas Strehlke","living":true,"parents":{"father":{"id":"paternal","evidence":"family"},"mother":{"id":"maternal","evidence":"family"}}},
+    {"id":"sade-san-a-jong","name":"Sade San A Jong","living":true},
+    {"id":"marcus-strehlke","name":"Marcus Strehlke","living":true,"parents":{"father":{"id":"paternal","evidence":"family"},"mother":{"id":"maternal","evidence":"family"}}},
+    {"id":"shannon-strehlke","name":"Shannon Strehlke","living":true,"parents":{"father":{"id":"paternal","evidence":"family"},"mother":{"id":"maternal","evidence":"family"}}},
+    {"id":"scott-dreier","name":"Scott Dreier","living":true},
+    {"id":"serena-strehlke","name":"Serena Strehlke","living":true,"parents":{"father":{"id":"paternal","evidence":"family"},"mother":{"id":"maternal","evidence":"family"}}},
+    {"id":"paternal","name":"Brian Strehlke","living":true,"parents":{"father":{"id":"george-jr","evidence":"family"},"mother":{"id":"private-grandparent","evidence":"family"}}},
+    {"id":"maternal","name":"Shelley Johnson","living":true,"parents":{"father":{"id":"donald-johnson","evidence":"family"},"mother":{"id":"sally-callely","evidence":"family"}}},
     {"id":"george-jr","name":"George Louis Strehlke Jr.","years":"1929–1998","note":"He wrote The Strehlke Saga II in 1997, continuing the family history begun by his father.","portrait":{"file":"photos/strehlke-george-sr-with-baby-george-jr-1930.jpg","credit":"Detail of George Jr. as an infant, from The Strehlke Saga II, p. 12, c. 1930. Identification probable.","crop":{"width":390,"left":-191,"top":-158}},"sources":["strehlke-line","whitehouse-line"],"parents":{"father":{"id":"george-sr","evidence":"tree","source":"strehlke-line"},"mother":{"id":"gwen-whitehouse","evidence":"tree","source":"whitehouse-line"}}},
-    {"id":"private-grandparent","name":"Private grandparent","private":true,"parents":{"father":{"id":"saverio-bonando","evidence":"private"},"mother":{"id":"angelica-sarni","evidence":"private"}}},
+    {"id":"private-grandparent","name":"Gloria Bonando","living":true,"parents":{"father":{"id":"saverio-bonando","evidence":"family"},"mother":{"id":"angelica-sarni","evidence":"family"}}},
     {"id":"donald-johnson","name":"Donald Hugo Johnson","years":"1931–2017","place":"Hillsboro, Oregon","sources":["johnson-line","ryan-line"],"parents":{"father":{"id":"toge-johnson","evidence":"tree","source":"johnson-line"},"mother":{"id":"nora-ryan","evidence":"tree","source":"ryan-line"}}},
     {"id":"sally-callely","name":"Sally Ann Callely","years":"1937–2020","place":"Rawlins, Wyoming","sources":["callely-line","smith-line"],"parents":{"father":{"id":"floyd-callely","evidence":"tree","source":"callely-line"},"mother":{"id":"genevieve-smith","evidence":"tree","source":"smith-line"}}},
     {"id":"george-sr","name":"George Louis Strehlke Sr.","years":"1897–1962","place":"San Francisco, California","note":"He finished The Strehlke Saga in Douglaston, New York, in 1961.","portrait":{"file":"photos/av-strehlke-george-sr.jpg","credit":"H. E. Purdy & Co., c. 1915. Strehlke family albums via Sally F. Strehlke."},"sources":["strehlke-line","prussia"],"parents":{"father":{"id":"louis-strehlke","evidence":"tree","source":"strehlke-line"},"mother":{"id":"nellie-andrews","evidence":"tree","source":"strehlke-line"}}},
