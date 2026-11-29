@@ -201,7 +201,7 @@
       ],
       [
         [1, ['Gottlieb Strehlke', 'b. 1823', 'm', 'new', 'Record confirmed'], '#n71 #n74', 'Julius’s brother', 'd17'],
-        [3, ['Johann August Strehlke', 'b. 1826', 'm', 'new', 'Record confirmed'], '#n71', 'Julius’s brother', 'd17'],
+        [3, ['Johann August Strehlke', 'b. and d. 1826', 'm', 'new', 'Record confirmed'], '#n71 #n91', 'Julius’s brother', 'd17'],
         [5, ['Gottfried Strehlke (the younger)', 'b. 1827', 'm', 'known', 'Record confirmed'], '#n71', 'Julius’s brother'],
         [7, ['Henriette Amalie Strehlke', 'b. Nov. 1831', 'f', 'known', 'Birth date corrected'], '#n71 #n74', 'Julius’s sister', 'd17'],
         [9, ['Ferdinand Ludwig Strehlke', 'b. 1834', 'm', 'known', 'Strong inference'], '#n71 #n74 #n9', 'Julius’s likely brother', '', 'inferred', 'The baptism names Florentine Engler but gives the father’s first name as Gottlieb. Gottfried’s burial register lists a son Ferdinand, and Julius’s biography names a brother Ferdinand.'],
