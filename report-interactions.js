@@ -137,7 +137,13 @@
     var t = T[mount.dataset.tree]; if (!t) return;
     var fig = mount.closest('figure');
     var refs = fig ? Array.prototype.map.call(fig.querySelectorAll('figcaption sup.fn a'), function (a) { return a.getAttribute('href'); }).join(' ') : '';
-    var caption = fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent.replace(/\s*\d+$/, '').trim() : '';
+    var captionEl = fig && fig.querySelector('figcaption');
+    var caption = '';
+    if (captionEl) {
+      var captionCopy = captionEl.cloneNode(true);
+      captionCopy.querySelectorAll('sup.fn').forEach(function (note) { note.remove(); });
+      caption = captionCopy.textContent.trim();
+    }
     var n0 = rootN(t.rel);
     var grid = el('div', 'gt-grid');
     var row = 1, links = [];
@@ -328,7 +334,7 @@
     var refs = (pc.dataset.refs || '').split(' ').filter(Boolean);
     if (refs.length) {
       html += '<div class="sp-sec"><h4>Sources</h4><ol class="sp-sources">';
-      refs.forEach(function (r) { var li = document.querySelector(r); if (li) html += '<li>' + li.innerHTML + '</li>'; });
+      refs.forEach(function (r) { var li = document.querySelector(r); if (li) html += '<li value="' + li.value + '">' + li.innerHTML + '</li>'; });
       html += '</ol></div>';
     }
     if (pc.dataset.caption) html += '<div class="sp-sec"><h4>About this chart</h4><p>' + esc(pc.dataset.caption) + '</p></div>';
