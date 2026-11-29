@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img">
+<title>Tipperary townlands near Templederry</title>
+<style>text{font-family:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif}.place{font-weight:600;fill:#263b53;stroke:#f8fafa;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}.water{fill:#536f8e;font-style:italic}.minor{fill:#687684}.irish{fill:#895e22}.swedish{fill:#1d3a66}.land{fill:#fcfbf7;stroke:#aebac2;stroke-width:.9}.lake{fill:#edf2f8;stroke:#a9bbc9;stroke-width:.8}.river{fill:none;stroke:#9cb4c9;stroke-width:2}</style>
+<defs><clipPath id="frame"><rect width="480" height="320"/></clipPath></defs>
+<rect width="480" height="320" fill="#fcfbf7"/>
+<g clip-path="url(#frame)">
+<path d="M81.0,320.0 81.0,0.0" fill="none" stroke="#b4c3d2" stroke-opacity=".38" stroke-dasharray="2 4"/>
+<path d="M205.7,320.0 205.7,0.0" fill="none" stroke="#b4c3d2" stroke-opacity=".38" stroke-dasharray="2 4"/>
+<path d="M330.4,320.0 330.4,0.0" fill="none" stroke="#b4c3d2" stroke-opacity=".38" stroke-dasharray="2 4"/>
+<path d="M455.1,320.0 455.1,0.0" fill="none" stroke="#b4c3d2" stroke-opacity=".38" stroke-dasharray="2 4"/>
+<path d="M0.0,290.2 480.0,290.2" fill="none" stroke="#b4c3d2" stroke-opacity=".38" stroke-dasharray="2 4"/>
+<path d="M0.0,215.8 480.0,215.8" fill="none" stroke="#b4c3d2" stroke-opacity=".38" stroke-dasharray="2 4"/>
+<path d="M0.0,141.4 480.0,141.4" fill="none" stroke="#b4c3d2" stroke-opacity=".38" stroke-dasharray="2 4"/>
+<path d="M0.0,67.0 480.0,67.0" fill="none" stroke="#b4c3d2" stroke-opacity=".38" stroke-dasharray="2 4"/>
+<text x="20.0" y="36.0" class="minor" font-size="15" text-anchor="start">COUNTY TIPPERARY</text>
+<circle cx="210.7" cy="49.1" r="5" fill="#687684" stroke="white" stroke-width="1.1"/>
+<text x="222.7" y="57.1" class="place" font-size="18" text-anchor="start">Nenagh</text>
+<circle cx="339.1" cy="180.1" r="5" fill="#9a6b2a" stroke="white" stroke-width="1.1"/>
+<text x="353.1" y="170.1" class="place" font-size="18" text-anchor="start">Templederry</text>
+<circle cx="308.9" cy="216.2" r="5" fill="#9a6b2a" stroke="white" stroke-width="1.1"/>
+<path d="M308.9,216.2L318.9,203.2" fill="none" stroke="#9a6b2a" stroke-width=".9"/>
+<text x="323.9" y="208.2" class="place" font-size="18" text-anchor="start">Garryglass</text>
+<circle cx="285.8" cy="253.2" r="5" fill="#9a6b2a" stroke="white" stroke-width="1.1"/>
+<text x="271.8" y="257.2" class="place" font-size="18" text-anchor="end">Curreeny</text>
+<circle cx="280.2" cy="280.3" r="5" fill="#fcfbf7" stroke="#9a6b2a" stroke-width="2"/>
+<text x="294.2" y="298.3" class="place" font-size="18" text-anchor="start">Foilnacanony</text>
+<path d="M30,286v4h55.6v-4" fill="none" stroke="#586879" stroke-width="1.2"/>
+<text x="57.8" y="282.0" class="minor" font-size="14" text-anchor="middle">3 km</text>
+</g>
+<rect x=".5" y=".5" width="479" height="319" fill="none" stroke="#b9c4d0"/>
+</svg>

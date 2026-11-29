@@ -1,0 +1,37 @@
+.ryan-article .ryan-map {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 26px 0 6px;
+}
+
+.ryan-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ryan-map-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.ryan-chart { container-type: inline-size; }
+.ryan-chart .gt { min-width: 1008px; max-width: none; }
+.ryan-chart .gt-grid {
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 44px 6px;
+}
+.ryan-chart .gc { grid-column: var(--person-column) / span 2; grid-row: var(--person-row); }
+.ryan-chart .gc.inferred { border: 1px dashed #8a6a43; }
+.ryan-chart .gc:not(.m, .f) .av { background: #e6eaf0; color: #8293a4; --hair: #5d6f80; }
+.ryan-chart .gt-scroll:focus-visible { outline: 2px solid var(--map); outline-offset: 2px; }
+.ryan-chart .gt-lines .inferred { stroke-width: 2; stroke-dasharray: 3 3; }
+
+@container (width < 1016px) {
+  .ryan-chart .gt-scroll-hint { display: block; }
+}
+
+@media (max-width: 640px) {
+  .ryan-map-details { grid-template-columns: minmax(0, 1fr); }
+}

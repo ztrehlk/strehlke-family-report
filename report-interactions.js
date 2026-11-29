@@ -373,7 +373,7 @@
     var pill = { 'new': 'New to the tree', fixed: 'Correction', open: 'Not yet found', known: 'Already in the tree' }[kind];
     var html = '';
     html += '<div class="sp-head">' + (pc.dataset.photo ? '<img class="sp-photo" src="' + pc.dataset.photo + '" alt="">' : '<svg class="sp-av2 ' + (g || 'm') + '" viewBox="0 0 40 40" aria-hidden="true"><use href="#av-' + (g === 'f' ? 'f' : 'm') + '"></use></svg>') + '<div>';
-    html += '<span class="sp-pill ' + kind + '">' + pill + '</span>';
+    html += '<span class="sp-pill ' + kind + '">' + esc(pc.dataset.evidence || pill) + '</span>';
     html += '<h3 class="sp-name" id="sp-name">' + esc(kind === 'open' ? (g === 'f' ? 'Mother' : 'Father') + ' not yet found' : name) + '</h3>';
     if (dates && kind !== 'open') html += '<div class="sp-dates">' + esc(dates) + '</div>';
     html += '</div></div>';
@@ -402,7 +402,7 @@
     }[kind];
     if (cf && CERT[cf]) what += ' ' + CERT[cf];
     if (cf && !CERT[cf] && kind === 'known') what += ' Note: ' + cf + '.';
-    html += '<div class="sp-sec"><h4>What this means</h4><p>' + esc(what) + '</p></div>';
+    if (!pc.dataset.evidence) html += '<div class="sp-sec"><h4>What this means</h4><p>' + esc(what) + '</p></div>';
 
     var dId = pc.dataset.decision || DECISION_BY_NAME[name] || (kind === 'new' ? 'd9' : null);
     var dLi = dId ? document.getElementById(dId) : null;
