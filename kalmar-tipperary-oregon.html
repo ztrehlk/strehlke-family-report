@@ -80,30 +80,33 @@ img { max-width: 100%; }
     <div class="map-head">
       <span class="map-tab" aria-hidden="true"></span>
       <p class="map-title">Two families meet in Oregon</p>
-      <p class="map-sub">The towns, parishes and ports that appear in the records</p>
+      <p class="map-sub">The Ryan–Bourke and Johnson routes, with details of the places where they lived</p>
     </div>
-    <img src="photos/ryan/atlantic.svg" width="800" height="360" loading="lazy" alt="Map linking Templederry and the reported Moorhead birthplace to Oregon, and Åby, Liverpool and New York to Oregon">
+    <img src="photos/ryan/atlantic.svg" width="680" height="342" loading="lazy" alt="Atlantic overview linking Templederry and the reported Moorhead birthplace to Oregon, and Åby, Liverpool and New York to Oregon">
     <div class="map-legend">
-      <span><i style="background:#1d3a66" aria-hidden="true"></i>Johnson</span>
-      <span><i class="dash" style="border-color:#9a6b2a" aria-hidden="true"></i>Ryan and Bourke</span>
+      <span><i class="ryan-key-johnson" aria-hidden="true"></i>Johnson</span>
+      <span><i class="dash ryan-key-irish" aria-hidden="true"></i>Ryan and Bourke</span>
+      <span><i class="ryan-key-reported" aria-hidden="true"></i>Reported or tentative location</span>
     </div>
     <div class="ryan-map-details">
-      <div>
-        <p class="map-panel">The Tipperary townlands</p>
-        <img src="photos/ryan/tipperary.svg" width="480" height="320" loading="lazy" alt="Nenagh, Templederry and the nearby townlands of Garryglass, Curreeny and Foilnacanony">
+      <div id="tipperary-map">
+        <p class="map-panel">Detail · The Tipperary townlands</p>
+        <img src="photos/ryan/tipperary.svg" width="600" height="482" loading="lazy" alt="Detail of Nenagh, the wedding site at Templederry and the adjoining townlands of Garryglass, Curreeny and Foilnacanony near Lough Derg">
       </div>
-      <div>
-        <p class="map-panel">The Hillsboro district</p>
-        <img src="photos/ryan/oregon.svg" width="480" height="320" loading="lazy" alt="Oregon map showing Verboort, North Plains, Helvetia, Hillsboro, Mason Hill, Scappoose and Portland">
+      <div id="oregon-map">
+        <p class="map-panel">Detail · The Hillsboro district</p>
+        <img src="photos/ryan/oregon.svg" width="600" height="482" loading="lazy" alt="Topographic map of the Hillsboro district locating the Ryan family in Helvetia and the Johnson school district at Mason Hill, with Verboort, North Plains, Scappoose and Portland">
       </div>
     </div>
-    <figcaption>Lines connect known or reported places schematically. Hollow markers show places read provisionally or given by the family tree or passenger citation. The 1888 marriage was at Templederry. Garryglass was Mary’s residence, Curreeny appears in her family’s records and Foilnacanony is the tentative reading of Michael’s address. In Oregon the Ryans lived at Helvetia, Michael’s funeral was at Verboort, and Nora and Toge raised their children in the Mason Hill area. Mary is buried at North Plains. Maps drawn 29 November 2026 using Natural Earth public-domain data.<sup class="fn"><a href="#n119" aria-label="Note 32">32</a></sup></figcaption>
+    <figcaption>The Atlantic lines connect places named in the records and family tree. The exact itineraries remain open. The detail maps show modern waterways and terrain, with 25-metre contours in Tipperary and 30-metre contours in Oregon. Maps drawn 29 November 2026.<sup class="fn"><a href="#n119" aria-label="Note 32">32</a></sup></figcaption>
   </figure>
   <div class="fit" id="ryan-family">
     <div class="fit-head">
       <h2 id="ryan-family-title">Where Donald Johnson’s family fits</h2>
       <div class="keys">
         <span><i class="swatch" aria-hidden="true"></i>Documented family</span>
+        <span><i class="swatch new" aria-hidden="true"></i>New ancestor found</span>
+        <span><i class="swatch fixed" aria-hidden="true"></i>Correction</span>
         <span><i class="swatch inferred" aria-hidden="true"></i>Possible match or family tree only</span>
       </div>
     </div>
@@ -123,8 +126,9 @@ img { max-width: 100%; }
                 <svg class="av" viewBox="0 0 40 40" aria-hidden="true"><use href="#av-f"></use></svg>
                 <span class="nm">Honora Crowe</span><span class="dt">Possible mother of Oregon Michael</span>
               </button>
-              <button type="button" class="gc m" style="--person-column:8;--person-row:1" data-person="john-father" data-evidence="Civil marriage register" data-refs="#n35"
-                data-caption="Named as Michael’s father in his 1888 marriage record. The record does not identify him as the John Ryan who had children with Honora Crowe.">
+              <button type="button" class="gc m new" style="--person-column:8;--person-row:1" data-person="john-father" data-evidence="New ancestor found" data-refs="#n35"
+                data-caption="The Ancestry export left Michael’s father blank. The 1888 marriage names him as John Ryan, a farmer. His identity with the father in the 1840s baptisms remains open.">
+                <span class="tag new">New</span>
                 <svg class="av" viewBox="0 0 40 40" aria-hidden="true"><use href="#av-m"></use></svg>
                 <span class="nm">John Ryan</span><span class="dt">Farmer · named in 1888</span>
               </button>
@@ -153,13 +157,15 @@ img { max-width: 100%; }
                 <svg class="av" viewBox="0 0 40 40" aria-hidden="true"><use href="#av-m"></use></svg>
                 <span class="nm">Michael Ryan</span><span class="dt">Templederry · baptised 1847</span>
               </button>
-              <button type="button" class="gc m" style="--person-column:8;--person-row:2" data-person="michael" data-evidence="Civil and newspaper records" data-refs="#n35 #n33 #n102"
-                data-caption="The 1888 marriage register names John Ryan, farmer, as his father.">
+              <button type="button" class="gc m fixed" style="--person-column:8;--person-row:2" data-person="michael" data-evidence="Correction" data-decision="d16" data-refs="#n35 #n33 #n34 #n102"
+                data-caption="The 1888 register locates his wedding in Templederry, within the Nenagh registration district. His death notice places him in Helvetia and his funeral in Verboort, where his headstone stands.">
+                <span class="tag fixed">Correction</span>
                 <svg class="av" viewBox="0 0 40 40" aria-hidden="true"><use href="#av-m"></use></svg>
                 <span class="nm">Michael Ryan</span><span class="dt">In Oregon · died 1905</span>
               </button>
-              <button type="button" class="gc f" style="--person-column:10;--person-row:2" data-person="mary-b" data-evidence="Parish and civil records" data-refs="#n70 #n35 #n101 #n112"
-                data-caption="Her baptism names Matthew Bourke and Margaret Harrington. By 1911 the local paper placed her in Helvetia with a son carrying the rural mail.">
+              <button type="button" class="gc f fixed" style="--person-column:10;--person-row:2" data-person="mary-b" data-evidence="Correction" data-decision="d16" data-refs="#n70 #n105 #n35 #n101 #n112"
+                data-caption="Her Templederry baptism on 19 March 1862 predates the 25 March birth date in the family tree. The register names both parents.">
+                <span class="tag fixed">Correction</span>
                 <svg class="av" viewBox="0 0 40 40" aria-hidden="true"><use href="#av-f"></use></svg>
                 <span class="nm">Mary Bourke</span><span class="dt">1862–1946</span>
               </button>
@@ -208,8 +214,9 @@ img { max-width: 100%; }
                 <svg class="av" viewBox="0 0 40 40" aria-hidden="true"><use href="#av-f"></use></svg>
                 <span class="nm">Nora Catherine Ryan</span><span class="dt">1897–1994</span>
               </button>
-              <button type="button" class="gc m" style="--person-column:17;--person-row:3" data-person="toge" data-evidence="Census and church register" data-refs="#n31 #n114 #n120"
-                data-caption="Donald’s father. Born in Åby parish in Kalmar County, Sweden.">
+              <button type="button" class="gc m fixed" style="--person-column:17;--person-row:3" data-person="toge" data-evidence="Correction" data-decision="d16" data-refs="#n31 #n114 #n120"
+                data-caption="The Swedish birth register names Donald’s father as Tage Hugo and specifies Åby parish, within Kalmar County. Oregon records call him Toge.">
+                <span class="tag fixed">Correction</span>
                 <svg class="av" viewBox="0 0 40 40" aria-hidden="true"><use href="#av-m"></use></svg>
                 <span class="nm">Toge Hugo Johnson</span><span class="dt">1890–1964</span>
               </button>
@@ -283,7 +290,7 @@ img { max-width: 100%; }
 <li value="29" id="n118"><em>Oregon Sunday Journal</em>, 17 September 1911, p. 15, photograph of a hop-picking group. <a href="https://oregonnews.uoregon.edu/lccn/sn85042444/1911-09-17/ed-1/seq-15.pdf">Newspaper page scan</a>.</li>
 <li value="30" id="n36">National Library of Ireland, Catholic parish registers, Nenagh, film 02484/02 (1859&ndash;1881). <a href="https://registers.nli.ie/parishes/0804" target="_blank" rel="noopener">parish page</a>; <a href="https://iserver.nli.ie/fcgi-bin/iipsrv.fcgi?FIF=000640000/000634774/vtls000634774_034.jp2&amp;WID=2500&amp;CVT=jpeg" target="_blank" rel="noopener">January 1862</a>; <a href="https://iserver.nli.ie/fcgi-bin/iipsrv.fcgi?FIF=000640000/000634774/vtls000634774_035.jp2&amp;WID=2500&amp;CVT=jpeg" target="_blank" rel="noopener">February&ndash;March 1862</a>. Johannah Burke was also not found in <a href="https://iserver.nli.ie/fcgi-bin/iipsrv.fcgi?FIF=000640000/000634750/vtls000634750_106.jp2&amp;WID=2500&amp;CVT=jpeg" target="_blank" rel="noopener">Silvermines, August&ndash;December 1866</a>.</li>
 <li value="31" id="n32">Förlösa parish, birth register C:7, 1862. Riksarkivet. <a href="https://sok.riksarkivet.se/bildvisning/A0015025_00009" target="_blank" rel="noopener">sok.riksarkivet.se/bildvisning/A0015025_00009</a></li>
-<li value="32" id="n119">Map geography: <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth public-domain land and river data</a>, the <a href="https://www.logainm.ie/en/46686">Placenames Database of Ireland</a>, <a href="https://townlands.ie/tipperary/templederry1/">Townlands.ie</a> and <a href="https://www.oregonmetro.gov/places/mason-hill-park">Metro, Mason Hill Park</a>. Mary’s burial at St. Edward’s Cemetery, North Plains, is recorded in the family tree and on <a href="https://www.findagrave.com/memorial/25550397">memorial 25550397</a>.</li></ol>
+<li value="32" id="n119">Map geography. <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>, public-domain country and lake data. <a href="https://townlands.ie/tipperary/templederry1/">Townlands.ie</a> boundaries from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors, ODbL</a>. Irish rivers and lakes from <a href="https://gis.epa.ie/AskLearn/LearnAbout">EPA Ireland and Ordnance Survey Ireland</a>, CC BY 4.0, via Geological Survey Ireland. Oregon water features from the <a href="https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer">USGS National Hydrography Dataset</a>, public domain. Contours derived from <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>, including European Union Copernicus EU-DEM and USGS elevation data. <a href="https://www.oregonmetro.gov/places/mason-hill-park">Metro’s Mason Hill Park entry</a> locates the former school. Mary’s burial at St. Edward’s Cemetery, North Plains, is recorded in the family tree and on <a href="https://www.findagrave.com/memorial/25550397">memorial 25550397</a>.</li></ol>
 </section>
 <footer class="report-page-links">
   <a href="articles.html">All research articles</a>

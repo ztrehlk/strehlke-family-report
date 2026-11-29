@@ -1,7 +1,11 @@
 .ryan-article .ryan-map {
   grid-column: 1 / -1;
   min-width: 0;
-  margin: 26px 0 6px;
+  width: 100%;
+  max-width: 920px;
+  margin: 30px 0 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
 }
 
 .ryan-map img {
@@ -14,6 +18,20 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 16px;
+}
+
+.ryan-map .map-legend { margin-top: 10px; }
+.ryan-map .ryan-key-johnson {
+  width: 22px;
+  height: 0;
+  border-radius: 0;
+  border-top: 2px solid #1d3a66;
+}
+.ryan-map .map-legend .ryan-key-irish { border-color: #a26c25; }
+.ryan-map .ryan-key-reported {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #54595d;
 }
 
 .ryan-chart { container-type: inline-size; }
