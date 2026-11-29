@@ -69,11 +69,6 @@
       root: ['Michael Ryan','1848–1905','m','known'],
       below: [['Nora Catherine Ryan','1897–1994','f','known'], ['Donald Hugo Johnson','1931–2017','m','known']],
       more: 'Alexander’s mother, then Alexander' },
-    strelke: { rel: '4th great-grandfather',
-      p: [['Christian Strelke','smith, Gross Palubin','m','fixed','Record confirmed'], ['Eva Strelke','maiden name as written','f','fixed','Record confirmed']],
-      root: ['Gottfried Strehlke','1795–1856','m','known','Birth date corrected'],
-      below: [['Julius Leopold Strehlke','1837–1904','m','known'], ['Louis Ferdinand Strehlke','1874–1952','m','known']],
-      more: 'George Sr., George Jr., Brian, then Alexander' },
     banta: { rel: '7th great-grandfather',
       gp: [['Hendrick Banta','b. 1696','m','known'], ['Geertruy Terhune','b. 1694','f','known'], ['Samuel Demarest','b. 1707','m','new','Strong source'], ['Lea Demarest','b. 1713','f','new','Strong source']],
       p: [['Henry Banta','b. 1721','m','known'], ['Antie Demarest','bp. 1733','f','fixed','Strong source']],
@@ -125,7 +120,7 @@
       if (kind === 'new') c.appendChild(el('span', 'tag new', 'New'));
       if (kind === 'fixed' || /corrected|merge|twice/i.test(note)) c.appendChild(el('span', 'tag fixed', kind === 'fixed' ? 'Fixed' : (/twice/i.test(note) ? 'Link' : (/merge/i.test(note) ? 'Merge' : 'Fixed'))));
     }
-    c.dataset.rel = relLabel(n, g);
+    if (n != null) c.dataset.rel = relLabel(n, g);
     c.setAttribute('tabindex', '0');
     c.setAttribute('role', 'button');
     c.setAttribute('aria-haspopup', 'dialog');
@@ -187,36 +182,120 @@
       links.push(u.length === 2 ? [u[0], u[1], nxt] : [u[0], null, nxt]);
     }
 
+    drawLinks(mount, grid, links);
+  }
+
+  function buildStrelke(mount) {
+    const rows = [
+      [
+        [5, ['Christian Strelke', 'Smith in Gross Palubin', 'm', 'fixed', 'Record confirmed'], '#n76 #n77', 'Father of Gottfried and his sisters'],
+        [11, ['Eva Strelke', 'd. 1831, aged 67', 'f', 'fixed', 'Record confirmed'], '#n76 #n86', 'Mother of Gottfried and his sisters'],
+      ],
+      [
+        [3, ['Constantia Strelke', 'b. 1792', 'f', 'new', 'Record confirmed'], '#n77', 'Gottfried’s sister', 'd18'],
+        [8, ['Gottfried Strehlke', '1795–1856', 'm', 'known', 'Birth date corrected'], '#n76 #n74', 'Son of Christian and Eva', 'd18', 'root'],
+        [10, ['Florentine Engler', 'm. 1822', 'f', 'known', 'Record confirmed'], '#n74', 'Gottfried’s wife'],
+        [12, ['Eleonora Strelke', 'b. 1798', 'f', 'new', 'Baptism page and index'], '#n77', 'Gottfried’s sister', 'd18'],
+        [14, ['Florentina Strelke', 'b. 1801', 'f', 'new', 'Record confirmed'], '#n77', 'Gottfried’s sister', 'd18'],
+        [16, ['Anna Catharina Strelke', 'd. 1807, age 3', 'f', 'new', 'Baptism and burial indexes'], '#n77', 'Gottfried’s sister', 'd18'],
+      ],
+      [
+        [1, ['Gottlieb Strehlke', 'b. 1823', 'm', 'new', 'Record confirmed'], '#n71 #n74', 'Julius’s brother', 'd17'],
+        [3, ['Johann August Strehlke', 'b. 1826', 'm', 'new', 'Record confirmed'], '#n71', 'Julius’s brother', 'd17'],
+        [5, ['Gottfried Strehlke (the younger)', 'b. 1827', 'm', 'known', 'Record confirmed'], '#n71', 'Julius’s brother'],
+        [7, ['Henriette Amalie Strehlke', 'b. Nov. 1831', 'f', 'known', 'Birth date corrected'], '#n71 #n74', 'Julius’s sister', 'd17'],
+        [9, ['Ferdinand Ludwig Strehlke', 'b. 1834', 'm', 'known', 'Strong inference'], '#n71 #n74 #n9', 'Julius’s likely brother', '', 'inferred', 'The baptism names Florentine Engler but gives the father’s first name as Gottlieb. Gottfried’s burial register lists a son Ferdinand, and Julius’s biography names a brother Ferdinand.'],
+        [11, ['Julius Leopold Strehlke', '1837–1904', 'm', 'known', 'Record confirmed'], '#n69 #n9', 'Son of Gottfried and Florentine', '', 'root'],
+        [13, ['Caroline Florentine Strehlke', 'b. 1840', 'f', 'known', 'Record confirmed'], '#n74', 'Julius’s sister'],
+        [15, ['Augustine Louise Strehlke', 'b. 1844', 'f', 'known', 'Record confirmed'], '#n74', 'Julius’s sister'],
+      ],
+      [
+        [11, ['Louis Ferdinand Strehlke', '1874–1952', 'm', 'known', '1905 biography'], '#n9', 'Julius’s son'],
+      ],
+    ];
+    const grid = el('div', 'gt-grid');
+    const [parents, family, children, [louis]] = rows.map((row, index) => row.map(
+      ([column, details, refs, relation, decision, style, caption]) => {
+        const person = card(details, column, index + 1, null, style);
+        person.dataset.refs = refs;
+        person.dataset.familyRel = relation;
+        if (decision) person.dataset.decision = decision;
+        if (caption) person.dataset.caption = caption;
+        grid.appendChild(person);
+        return person;
+      }
+    ));
+    const more = el('div', 'gt-more', 'Later Strehlke generations');
+    more.style.gridRow = rows.length + 1;
+    grid.appendChild(more);
+
+    const [, gottfried, florentine] = family;
+    const julius = children[5];
+    drawLinks(mount, grid, [
+      [...parents, family.filter((person) => person !== florentine)],
+      [gottfried, florentine, children],
+      [julius, null, louis],
+      [louis, null, more],
+    ]);
+
+    const scroller = mount.parentElement;
+    const lineCenter = (gottfried.offsetLeft + julius.offsetLeft + julius.offsetWidth) / 2;
+    scroller.scrollLeft = lineCenter - scroller.clientWidth / 2;
+  }
+
+  function drawLinks(mount, grid, links) {
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'gt-lines'); svg.setAttribute('aria-hidden', 'true');
+    var solid = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    var inferred = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    inferred.setAttribute('class', 'inferred');
+    svg.append(solid, inferred);
     mount.appendChild(svg);
     mount.appendChild(grid);
 
     function draw() {
       var box = mount.getBoundingClientRect();
-      var d = '';
+      var d = '', dashed = '';
       function r(e) { var b = e.getBoundingClientRect(); return { cx: b.left - box.left + b.width / 2, top: b.top - box.top, bottom: b.bottom - box.top }; }
       links.forEach(function (L) {
-        var a = r(L[0]), c = r(L[2]);
+        var a = r(L[0]);
         if (L[1]) {
           var b = r(L[1]);
-          var y = Math.max(a.bottom, b.bottom) + (c.top - Math.max(a.bottom, b.bottom)) / 2;
+          var children = [].concat(L[2]);
+          var positions = children.map(r);
+          var y = (Math.max(a.bottom, b.bottom) + Math.min(...positions.map((c) => c.top))) / 2;
           var mid = (a.cx + b.cx) / 2;
           d += 'M' + a.cx + ' ' + a.bottom + 'V' + y + 'H' + b.cx + 'V' + b.bottom;
-          d += 'M' + mid + ' ' + y + 'H' + c.cx + 'V' + c.top;
+          var confirmed = positions.filter((c, i) => !children[i].classList.contains('inferred'));
+          var left = Math.min(mid, ...confirmed.map((c) => c.cx));
+          var right = Math.max(mid, ...confirmed.map((c) => c.cx));
+          d += 'M' + left + ' ' + y + 'H' + right;
+          positions.forEach((c, i) => {
+            if (children[i].classList.contains('inferred')) {
+              var start = Math.min(right, Math.max(left, c.cx));
+              dashed += 'M' + start + ' ' + y + 'H' + c.cx + 'V' + c.top;
+            } else {
+              d += 'M' + c.cx + ' ' + y + 'V' + c.top;
+            }
+          });
         } else {
+          var c = r(L[2]);
           var y2 = a.bottom + (c.top - a.bottom) / 2;
           d += 'M' + a.cx + ' ' + a.bottom + 'V' + y2 + 'H' + c.cx + 'V' + c.top;
         }
       });
-      svg.innerHTML = '<path d="' + d + '"/>';
+      solid.setAttribute('d', d);
+      inferred.setAttribute('d', dashed);
     }
     draw();
     if (window.ResizeObserver) new ResizeObserver(draw).observe(mount); else window.addEventListener('resize', draw);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   }
 
-  document.querySelectorAll('.gt[data-tree]').forEach(build);
+  document.querySelectorAll('.gt[data-tree]').forEach(function (mount) {
+    if (mount.dataset.tree === 'strelke') buildStrelke(mount);
+    else build(mount);
+  });
 })();
 
 (function () {
@@ -228,7 +307,7 @@
 
   var CHANGES = {
     'Christian Strelke': { was: ['Adam Strehlke', 'Innkeeper of Niedamowo, listed as Gottfried’s father'], now: ['Christian Strelke', 'Smith at Gross Palubin (Palbin) in 1795'], why: 'Named as father in Gottfried’s baptism, Neu Paleschken 1795 no. 17. Adam is named there as a godfather; the child of 1798 in the tree is Adam’s son Gottlieb.' },
-    'Eva Strelke': { was: ['Constantia Achendorf', 'Listed as Gottfried’s mother'], now: ['Eva, née Strelke', 'Wife of Christian Strelke, 1795'], why: 'Named as mother in the same baptism. Her maiden name is written Strelke in four entries, 1792–1801; the clerk may have used her husband’s surname.' },
+    'Eva Strelke': { was: ['Constantia Achendorf', 'Listed as Gottfried’s mother'], now: ['Eva, née Strelke', 'Died 27 October 1831'], why: 'Gottfried’s baptism names her as his mother. Her 1831 burial independently gives her maiden name and identifies her as the widow of Christian Strelke, smith of Palubin.' },
     'Gottfried Strehlke': { was: ['Born 23 Dec 1798', 'Niedamowo; baptised 26 Dec 1798'], now: ['Born 2 Dec 1795', 'Gross Palubin; baptised 6 Dec 1795'], why: 'His baptism, Neu Paleschken 1795 no. 17, agrees to the day with his age at burial in 1856. The 1798 baptism is of Adam’s son Gottlieb.' },
     'Carmine Sarno': { was: ['Carmeno Sarni', 'Placeholder page: no dates, place given only as “Italy”'], now: ['Carmine Sarno', 'Farm labourer, about 38 in 1876, of Paternopoli'], why: 'Named as Mattio’s father in Mattio’s birth act (Paternopoli, no. 42 of 1876).' },
     'Carmela Lapio': { was: ['Carmenella L’Apio', 'Placeholder page: no dates'], now: ['Carmela Lapio', 'About 36 in 1876, of Paternopoli'], why: 'Named as Mattio’s mother in the same birth act. Lapio is the surname; “L’Apio” was a misreading.' },
@@ -310,6 +389,7 @@
 
     html += '<dl class="sp-facts">';
     if (pc.dataset.rel) html += '<dt>To Alexander</dt><dd>' + esc(pc.dataset.rel) + '</dd>';
+    if (pc.dataset.familyRel) html += '<dt>Relationship</dt><dd>' + esc(pc.dataset.familyRel) + '</dd>';
     if (pc.dataset.child) html += '<dt>' + (g === 'f' ? 'Mother of' : g === 'm' ? 'Father of' : 'Parent of') + '</dt><dd>' + esc(pc.dataset.child) + '</dd>';
     if (cf && kind !== 'open') html += '<dt>Certainty</dt><dd>' + esc(cf) + '</dd>';
     html += '</dl>';
@@ -318,13 +398,13 @@
       'new': 'This person is not in the Ancestry tree yet. The research found them in the source below.',
       fixed: 'The tree has a different name or date here. The source below gives this version.',
       open: 'No source found so far names this person. The empty slot shows where the next search should start.',
-      known: pc.closest('.biography') ? 'This person is shown here to explain their relationship to the subject.' : 'This person is already in the Ancestry tree. They are shown here so the new ancestors have a place to attach.'
+      known: pc.dataset.familyRel || pc.closest('.biography') ? 'This person is shown here to explain their relationship to the subject.' : 'This person is already in the Ancestry tree. They are shown here so the new ancestors have a place to attach.'
     }[kind];
     if (cf && CERT[cf]) what += ' ' + CERT[cf];
     if (cf && !CERT[cf] && kind === 'known') what += ' Note: ' + cf + '.';
     html += '<div class="sp-sec"><h4>What this means</h4><p>' + esc(what) + '</p></div>';
 
-    var dId = DECISION_BY_NAME[name] || (kind === 'new' ? 'd9' : null);
+    var dId = pc.dataset.decision || DECISION_BY_NAME[name] || (kind === 'new' ? 'd9' : null);
     var dLi = dId ? document.getElementById(dId) : null;
     if (dLi) {
       var num = text(dLi, '.num'), b = text(dLi, '.what b');

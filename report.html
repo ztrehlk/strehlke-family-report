@@ -260,6 +260,15 @@ figure.tree figcaption { font-family: var(--font-ui); font-size: 0.78rem; color:
 .gt-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 6px; row-gap: 28px; }
 .gt-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
 .gt-lines path { fill: none; stroke: #aeb6bf; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.gt-lines .inferred { stroke: #8a6a43; stroke-dasharray: 4 4; }
+.keys .swatch.inferred { height: 0; border: 0; border-top: 2px dashed #8a6a43; border-radius: 0; }
+.tree-branches { container-type: inline-size; }
+.gt-scroll { overflow-x: auto; padding: 4px; }
+.gt-branches { min-width: 836px; max-width: 1000px; }
+.gt-branches .gt-grid { grid-template-columns: repeat(17, minmax(0, 1fr)); }
+.gt-branches .gt-more { grid-column: 8 / span 8; }
+.gt-scroll-hint { display: none; margin: 0 0 4px; font: 0.78rem var(--font-ui); color: var(--ink-soft); }
+@container (width < 844px) { .gt-scroll-hint { display: block; } }
 .gc { grid-column: span 2; justify-self: center; width: 100%; max-width: 112px; min-width: 0; position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; text-align: center; background: #ffffff; border: 1px solid #d5d9de; border-radius: 9px; padding: 9px 5px 8px; box-shadow: 0 1px 2px rgba(32, 33, 34, 0.07), 0 3px 8px rgba(32, 33, 34, 0.04); font-family: var(--font-ui); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .gc:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(32, 33, 34, 0.13); }
 .gc:focus-visible, .gc.is-active { outline: 2px solid var(--map); outline-offset: 2px; }
@@ -807,12 +816,13 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
     <p class="sub">A smallholder&rsquo;s son from Kashubia, and the brothers hidden in a church-book index.</p>
   </div>
   <div class="body">
-    <p id="t-kashubia">Julius Leopold Strehlke was born on 14 April 1837 at Gross Palubin, in Kreis Berent, West Prussia, and baptised nine days later at the Lutheran church of Neu Paleschken. The district is Kashubian country, south-west of Danzig, and belonged to the administrative district named after that city.<sup class="fn"><a href="#n65">65</a></sup> The surname barely occurs outside it. His later life is well documented. He was a saloon-keeper at Central City, Colorado, in 1870 and a blacksmith at Leadville in 1880, then a rancher near Meeker. He was naturalised in 1901 and died at Meeker in 1904.<sup class="fn"><a href="#n10">10</a></sup></p>
+    <p id="t-kashubia">Julius Leopold Strehlke was born on 14 April 1837 at Gross Palubin, in Kreis Berent, West Prussia, and baptised nine days later at the Lutheran church of Neu Paleschken. The district is Kashubian country, south-west of Danzig, and belonged to the administrative district named after that city.<sup class="fn"><a href="#n65">65</a></sup> The surname barely occurs outside it. His later life is well documented. He was a saloon-keeper at Central City, Colorado, in 1870 and a blacksmith at Leadville in 1880, then a rancher near Meeker. He was naturalised in 1901 and died at Meeker on 31 May 1904.<sup class="fn"><a href="#n10">10</a></sup></p>
     <figure class="fig-pair" style="--cols: 1.886fr 1.410fr"><div><a href="photos/ctx/central-city-colorado-stereograph-c1876.jpg" target="_blank" rel="noopener"><img src="photos/ctx/central-city-colorado-stereograph-c1876.jpg" alt="Central City, Colorado, a hillside mining town, about 1876" width="1024" height="543" decoding="async"></a><p class="cap">Central City, Colorado, about 1876. Julius kept a saloon here in 1870.<sup class="fn"><a href="#n58">58</a></sup></p></div><div><a href="photos/ctx/leadville-harrison-avenue-1880.jpg" target="_blank" rel="noopener"><img src="photos/ctx/leadville-harrison-avenue-1880.jpg" alt="Engraving of Harrison Avenue, Leadville, 1880" width="960" height="681" decoding="async"></a><p class="cap">Harrison Avenue, Leadville, in 1880, the year the census found Julius working there as a blacksmith.<sup class="fn"><a href="#n57">57</a></sup></p></div></figure>
     <p>His father was Gottfried Strehlke (1795&ndash;1856), and the church book settles it. Entry 66 of 1837 reads, in the pastor&rsquo;s hand, &ldquo;Gottfried Strehlke, Eigenth&uuml;mer&rdquo; and &ldquo;Florentine geb. Engler&rdquo;, of Gross Palubin: Julius Leopold, born on 14 April at six in the morning and baptised on the 23rd.<sup class="fn"><a href="#n69">69</a></sup> <span class="cert c-ok">Confirmed</span> His biography in <i>Progressive Men of Western Colorado</i>, published a year after his death, says the same: &ldquo;his parents were Gotfried and Florentine Strehlke.&rdquo;<sup class="fn"><a href="#n9">9</a></sup></p>
     <figure class="wide-fig"><a href="photos/ctx/baptism-julius-strehlke-1837.jpg" target="_blank" rel="noopener"><img src="photos/ctx/baptism-julius-strehlke-1837.jpg" alt="Handwritten baptism entry 66 of 1837 for Julius Leopold Strehlke" width="1400" height="411" decoding="async"></a><figcaption>Entry 66 of 1837, Neu Paleschken, its left and right pages shown one above the other. The godparents were Joh. Zugehoer and Friedrich M&uuml;ller of Gross Palubin, Louise Engler of Neu Kyschau and Charlotte Wachholz of Abbau Palubin.<sup class="fn"><a href="#n69">69</a></sup></figcaption></figure>
     <p><i>Eigenth&uuml;mer</i> means a smallholder who owned his land. The six baptisms from 1823 to 1837 call the father a farmer, half-farmer or smallholder, and never a miller.<sup class="fn"><a href="#n71">71</a></sup> The biography agrees, calling his parents &ldquo;industrious and prosperous farmers&rdquo;.<sup class="fn"><a href="#n9">9</a></sup> The tree&rsquo;s master miller and millwright comes from other people&rsquo;s trees. The chart in <i>The Strehlke Saga</i>, compiled in 1961, describes a farmer who died at 61, which is Gottfried&rsquo;s age in the burial register to the year.<sup class="fn"><a href="#n74">74</a></sup> But it names him Christian, and that was Gottfried&rsquo;s father. It seems to have run two generations together. <span class="cert c-prob">Probable</span> The margin note beside Julius, &ldquo;M. Tfsch. 57&rdquo;, records a baptismal certificate for military service in 1857, when he was twenty.<sup class="fn"><a href="#n69">69</a></sup> <span class="cert c-prob">Probable</span> The biography has him in the army from seventeen, for three years.</p>
-    <p>The biography adds two things. Julius emigrated in 1863, spending four years in Detroit before heading west, rather than arriving in 1868. <a class="dm" href="#d14">Decision 14</a> And his parents had nine children, where the tree has six. The church book supplies two more, Gottlieb and Johann August, each with &ldquo;Florentine, n&eacute;e Engler&rdquo; as mother. That makes eight. One is still to find. <a class="dm" href="#d17">Decision 17</a></p>
+    <p>The 1905 biography puts Julius in Detroit from 1863 to 1867, before he headed west. His obituary in <i>The Meeker Herald</i> gives a different account: he arrived in about 1860 or 1861 and went first to the Lake Superior mining country. The family tree gives 1868. No passenger record has settled the year or route.<sup class="fn"><a href="#n9">9</a></sup><sup class="fn"><a href="#n10">10</a></sup> <a class="dm" href="#d14">Decision 14</a></p>
+    <p>The biography also counts nine children of Gottfried and Florentine. The church book supplies two not in the tree, Gottlieb and Johann August, bringing the known family to eight. A ninth is still unconfirmed. In an 1829 baptism from Palubin, Carl Julius has a mother named Florentine, n&eacute;e Engler, but the court copy names his father as Friedrich Strehlkau, not Gottfried. Until the original register can be compared, he does not belong on the list.<sup class="fn"><a href="#n88">88</a></sup> <a class="dm" href="#d17">Decision 17</a></p>
     <div class="tbl"><table>
       <caption>The children of Gottfried and Florentine</caption>
       <tr><th>Born</th><th>Child</th><th>Evidence</th></tr>
@@ -826,10 +836,11 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
       <tr><td>29&nbsp;Jan 1844</td><td>Augustine Louise</td><td>Page read: 1844 no. 26, same parents. Augustine, as in the tree; Auguste in her father&rsquo;s burial entry.<sup class="fn"><a href="#n74">74</a></sup> <span class="cert c-ok">Confirmed</span></td></tr>
     </table></div>
     <p>A Gustav Ferdinand of 1851, whom the index also suggested, is not theirs: the page gives his father as Gottfried Steitke and his mother as Florentine Zugehoer.<sup class="fn"><a href="#n71">71</a></sup><sup class="fn nx"><a href="#n60">60</a></sup> The same families recur as godparents: Remus, Zugehoer, Bahr and Peter Strehlke. One godmother of Julius, Louise Engler, may be the sister Louisa whom the tree gives his mother.</p>
-    <p>Gottfried married Florentine Engler on 24 November 1822 and died at Gross Palubin on 21 December 1856, a half-farmer, leaving his widow and six children: Gottlieb, Henriette, Ferdinand, Julius, Caroline and Auguste.<sup class="fn"><a href="#n74">74</a></sup> <span class="cert c-ok">Confirmed</span> Johann August and the younger Gottfried were evidently dead.</p>
+    <p>Gottfried married Florentine Engler on 24 November 1822 and died at Gross Palubin on 21 December 1856, a half-farmer, leaving his widow and six children: Gottlieb, Henriette, Ferdinand, Julius, Caroline and Auguste.<sup class="fn"><a href="#n74">74</a></sup> <span class="cert c-ok">Confirmed</span> Johann August and the younger Gottfried are not listed among the survivors.</p>
     <p id="t-adam">His own baptism names his parents, and they are not the ones in the tree. Entry 17 of 1795, at Palbin, reads: &ldquo;Dem Schmidt Christian Strelke ist von seiner Fr. Eva gebor. Strelke den 2ten Decbr. 1795 des Morgens ein Sohn geboren, d. 6t. Decbr. getauft, u. Gottfried genant.&rdquo;<sup class="fn"><a href="#n76">76</a></sup> <span class="cert c-ok">Confirmed</span> The date is the one his burial implies to the day, 61 years and 19 days before 21 December 1856,<sup class="fn"><a href="#n74">74</a></sup> and the village is the one he farmed in all his life. So his parents were <b>Christian Strelke</b>, a smith, and <b>Eva</b>. Julius, too, learned the smith&rsquo;s trade. <a class="dm" href="#d18">Decision 18</a></p>
     <figure class="wide-fig"><a href="photos/ctx/baptism-gottfried-strelke-1795.jpg" target="_blank" rel="noopener"><img src="photos/ctx/baptism-gottfried-strelke-1795.jpg" alt="Handwritten baptism entry 17 of 1795 for Gottfried, son of Christian Strelke" width="1400" height="327" decoding="async"></a><figcaption>Entry 17 of 1795, Neu Paleschken, its left and right pages one above the other. The second line on the right names a godfather, &ldquo;Adam Strelke Kr&uuml;ger&rdquo;.<sup class="fn"><a href="#n76">76</a></sup></figcaption></figure>
-    <p>Gottfried had at least four sisters: Constantia, born on 27 November 1792, Eleonora, born on 17 June 1798, Florentina, born on 14 August 1801, and Anna Catharina, who died in 1807 aged three.<sup class="fn"><a href="#n77">77</a></sup> <span class="cert c-ok">Confirmed</span> The last is from the index alone. All four entries that were read, his own included, give their mother as &ldquo;Eva geb. Strelke&rdquo;, so it is no single slip. She may have been a cousin of her husband. But the same page that has Gottfried gives another man&rsquo;s wife her husband&rsquo;s surname after &ldquo;geb.&rdquo;, so the clerk may have done the same with hers.<sup class="fn"><a href="#n77">77</a></sup> <span class="cert c-poss">Possible</span> An Eva Strelcke, aged 34, was buried in the parish in October 1809, when Gottfried was thirteen, and may be his mother.<sup class="fn"><a href="#n77">77</a></sup> <span class="cert c-poss">Possible</span></p>
+    <p>Gottfried had at least four sisters: Constantia, born on 27 November 1792, Eleonora, born on 17 June 1798, Florentina, born on 14 August 1801, and Anna Catharina, who died in 1807 aged three. Anna Catharina is known from the baptism and burial indexes.<sup class="fn"><a href="#n77">77</a></sup></p>
+    <p>Eva&rsquo;s burial settles a question the baptisms left open. The Neu Paleschken register records that <b>Eva, n&eacute;e Strelke</b>, widow of the smith Christian Strelke of Palubin, died on <b>27 October 1831</b>, aged 67, and was buried on the 30th.<sup class="fn"><a href="#n86">86</a></sup> <span class="cert c-ok">Confirmed</span> The separate burial entry repeats the maiden name in the baptisms and rules out the Eva buried in 1809.<sup class="fn"><a href="#n77">77</a></sup> Whether Christian and Eva were related before marrying remains unknown. The Berlin archive lists no surviving Neu Paleschken marriage book for 1776&ndash;1810, the period in which their marriage would be expected.<sup class="fn"><a href="#n87">87</a></sup></p>
     <p>The tree&rsquo;s father, <b>Adam Strehlke</b> the innkeeper, is there as godfather. The child born to him and Constantia Aschendorf at Niedamowo and baptised on 26 December 1798, whom the tree takes for Gottfried, is <b>Gottlieb</b> in the register.<sup class="fn"><a href="#n76">76</a></sup> <span class="cert c-ok">Confirmed</span> Adam&rsquo;s burial in 1841 lists that Gottlieb among his five children, and no Gottfried.<sup class="fn"><a href="#n74">74</a></sup> Adam was probably kin, perhaps Christian&rsquo;s brother. If he was, the Johann Strehlke and Dorothea Proch whom the tree gives as his parents would be Gottfried&rsquo;s grandparents after all; no record yet says. <span class="cert c-poss">Possible</span></p>
     <p id="t-strehlkau">A hamlet called Strehlkau lies within walking distance of Julius&rsquo;s birthplace. It is Strzelki today, about 1.7 km from Pałubin, the old Gross Palubin.<sup class="fn"><a href="#n66">66</a></sup> Whether the family took its name from the hamlet, or the two merely share a root, no record yet says. <span class="cert c-lead">Lead</span> The parish register names the hamlet, as Strelkau in 1798<sup class="fn"><a href="#n76">76</a></sup> and Strehlkau later: in December 1851 a child was baptised from Strehlkau, with a Friedrich Engler of the same place as godfather.<sup class="fn"><a href="#n71">71</a></sup></p>
     <p class="pull">Strehlke is a rare name. Most people who carry it come from one small corner of the Baltic coast.</p>
@@ -1039,8 +1050,9 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
     <h3>Strehlkes who are not in the tree</h3>
     <p>That rarity makes other Strehlke families of the period worth a look. An <b>Emilie Strehlke</b>, born about 1839, married Carl Hermann Remus at Gross Pallubin, Julius&rsquo;s own village, in 1875.<sup class="fn"><a href="#n13">13</a></sup> She looked like a missing sister, but the index does not support it: both Emilies baptised there in 1839 have other parents, Christian and Louise (January) or Peter and Caroline (November).<sup class="fn"><a href="#n61">61</a></sup> Her marriage entry should name her father. The Remus family she married into stood godparents to Gottfried&rsquo;s children in 1826, 1831 and 1834.<sup class="fn"><a href="#n71">71</a></sup> <span class="cert c-lead">Lead</span> The same index holds seven other Strehlke couples who are not in the tree, with children from 1825 to 1845. They may be kin, but nothing yet says how.<sup class="fn"><a href="#n61">61</a></sup> <span class="cert c-lead">Lead</span> Three of these husbands are now placed as sons of Adam of Niedamowo: <b>Peter</b>, a master smith and later smallholder and innkeeper at Gross Palubin, who married Caroline Bahr on 3 February 1827; <b>Christian</b>, who married Louise Werth on 20 February; and the smith <b>Gottlieb</b> of Zabonsz, whose wife was Caroline Drews.<sup class="fn"><a href="#n74">74</a></sup> <span class="cert c-ok">Confirmed</span> Adam stood godfather to Gottfried in 1795<sup class="fn"><a href="#n76">76</a></sup> and Peter to Gottfried&rsquo;s children in 1831 and 1834,<sup class="fn"><a href="#n71">71</a></sup> so the two families were close, and probably kin. <span class="cert c-prob">Probable</span> In Detroit, <b>Ferdinand Strehlke</b> and his wife Laura Weidke were raising children named Emma, Albert, Ida and Henry in the very years Julius lived there.<sup class="fn"><a href="#n14">14</a></sup> They were not his brother Ferdinand, who stayed in Prussia, but they could be cousins. <span class="cert c-poss">Possible</span> A widow, <b>Karoline Strehlke</b> (1837&ndash;1891), founded a large family in Carver County, Minnesota.<sup class="fn"><a href="#n16">16</a></sup> A separate Strehlke family from Klein Czappeln reached Milwaukee.<sup class="fn"><a href="#n17">17</a></sup> <span class="cert c-lead">Lead</span></p>
     <h3>The Pischel family</h3>
-    <figure class="inline-fig"><a href="photos/pischel-frederick-j-portrait-undated.jpg" target="_blank" rel="noopener"><img src="photos/pischel-frederick-j-portrait-undated.jpg" alt="Frederick J. Pischel in old age" width="261" height="408" decoding="async"></a><figcaption>Frederick J. Pischel (1840&ndash;1921), Alvina&rsquo;s brother and leader of the Iron Brigade Band.<sup class="fn"><a href="#n46">46</a></sup> <span class="cert c-prob">Probably him</span></figcaption></figure>
-    <p id="t-pischel">Julius married Alvena Ida Pischel at Central City in 1869. Her father, <b>August Pueschel</b>, lies at Mineral Point, Wisconsin, beneath a stone that says only &ldquo;Native of Prussia&rdquo;. His memorial lists four children: Alvina, Emma, Minna and Frederick J. Pischel, who led the Iron Brigade Band in the Civil War.<sup class="fn"><a href="#n21">21</a></sup> He re-enlisted on Christmas Day 1862 as its leader, and his memorial lists Gettysburg among the battles he took part in.<sup class="fn"><a href="#n46">46</a></sup> The band was there: a soldier remembered it striking up as the brigade came in sight of the town and &ldquo;all at once hell broke loose&rdquo;.<sup class="fn"><a href="#n68">68</a></sup> <span class="cert c-prob">Probable</span> He died without a will in 1868, and his son Frederick petitioned the probate court.<sup class="fn"><a href="#n22">22</a></sup> The tree gives Alvena two mothers, Christiana Seifert and a Hannah Pishell. The likelier reading is that Hannah was August&rsquo;s second wife. <a class="dm" href="#d6">Decision 6</a></p>
+    <figure class="inline-fig"><a href="photos/pischel-frederick-j-portrait-undated.jpg" target="_blank" rel="noopener"><img src="photos/pischel-frederick-j-portrait-undated.jpg" alt="Frederick J. Pischel in old age" width="261" height="408" decoding="async"></a><figcaption>Frederick J. Pischel (1840&ndash;1921), pictured in the 1914 roster of the Illinois Grand Army of the Republic.<sup class="fn"><a href="#n46">46</a></sup></figcaption></figure>
+    <p id="t-pischel">A Gilpin County marriage index records Julius Leopold Strehlke and Ida Alwina Pischel on 8 August 1869; the 1905 biography gives 9 August. The index does not name the town, so the exact date and place still need the original return.<sup class="fn"><a href="#n89">89</a></sup><sup class="fn"><a href="#n9">9</a></sup> Alvena&rsquo;s father, <b>August Pueschel</b>, lies at Mineral Point, Wisconsin, beneath a stone that says only &ldquo;Native of Prussia&rdquo;. His memorial names Alvina, Emma, Minna and Frederick.<sup class="fn"><a href="#n21">21</a></sup> When August died without a will in 1868, Frederick petitioned the probate court.<sup class="fn"><a href="#n22">22</a></sup> The tree gives Alvena two mothers, Christiana Seifert and a Hannah Pishell. The likelier reading is that Hannah was August&rsquo;s second wife. <a class="dm" href="#d6">Decision 6</a></p>
+    <p>Alvena&rsquo;s brother <b>Frederick J. Pischel</b> appears as Fred Pueschel in Wisconsin&rsquo;s official volunteer roster. It records his service as Iron Brigade Band leader from 25 December 1862 to 12 June 1865.<sup class="fn"><a href="#n90">90</a></sup> The Illinois Grand Army of the Republic roster, published in his lifetime, explicitly lists Gettysburg among the battles in which he took part.<sup class="fn"><a href="#n46">46</a></sup> An account of the brigade&rsquo;s arrival likewise describes the band playing as it approached the town.<sup class="fn"><a href="#n68">68</a></sup></p>
   </div>
   <aside class="rail">
     <div class="note">
@@ -1059,13 +1071,16 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
   </aside>
   <div class="fit">
     <div class="fit-head">
-      <h3>Where the new ancestors fit</h3>
-      <div class="keys" aria-hidden="true"><span><i class="swatch"></i>In the tree</span><span><i class="swatch fixed"></i>Corrected</span></div>
+      <h3 id="strelke-family-heading">Where Gottfried and Julius fit</h3>
+      <div class="keys"><span><i class="swatch" aria-hidden="true"></i>In the tree</span><span><i class="swatch new" aria-hidden="true"></i>New to the tree</span><span><i class="swatch fixed" aria-hidden="true"></i>Corrected</span><span><i class="swatch inferred" aria-hidden="true"></i>Inferred link</span></div>
     </div>
     <div class="trees">
-      <figure class="tree">
-        <div class="gt" data-tree="strelke"></div>
-        <figcaption>Gottfried&rsquo;s parents, from his 1795 baptism, in place of Adam and Constantia.<sup class="fn"><a href="#n76">76</a></sup></figcaption>
+      <figure class="tree tree-branches">
+        <p class="gt-scroll-hint">Scroll sideways to see all siblings.</p>
+        <div class="gt-scroll" role="region" aria-labelledby="strelke-family-heading" tabindex="0">
+          <div class="gt gt-branches" data-tree="strelke"></div>
+        </div>
+        <figcaption>Gottfried&rsquo;s baptism names Christian Strelke and Eva.<sup class="fn"><a href="#n76">76</a></sup> The records point to four sisters for Gottfried and seven siblings for Julius.<sup class="fn"><a href="#n77">77</a></sup><sup class="fn nx"><a href="#n71">71</a></sup><sup class="fn nx"><a href="#n74">74</a></sup> Julius&rsquo;s 1905 biography says Gottfried and Florentine had nine children. One remains unidentified.<sup class="fn"><a href="#n9">9</a></sup></figcaption>
       </figure>
     </div>
   </div>
@@ -1865,7 +1880,7 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
 
   <p class="group-label">Mark as unproven, and correct dates</p>
   <ol class="decisions">
-    <li id="d14"><span class="num">14</span><input type="checkbox" id="cb-d14" aria-label="Decision 14 done"><span class="what"><b>Julius Strehlke: add the 1905 biography as a source</b>; record emigration as 1863, death as 31 May 1904, marriage as 9 Aug 1869 (check); ask Find a Grave to retitle his memorial.<span class="why">Gottfried is proved by the 1837 baptism page. Attach the page image.</span></span><span class="side"><span class="cert c-prob">Probable</span><a href="#prussia">Chapter I</a></span></li>
+    <li id="d14"><span class="num">14</span><input type="checkbox" id="cb-d14" aria-label="Decision 14 done"><span class="what"><b>Julius Strehlke: add the 1905 biography as a source</b>; record death as 31 May 1904. Keep the conflicting arrival dates and the 8 versus 9 August 1869 marriage dates in the notes; seek the original marriage return. Ask Find a Grave to retitle his memorial.<span class="why">Gottfried is proved by the 1837 baptism page. Attach the page image.</span></span><span class="side"><span class="cert c-prob">Probable</span><a href="#prussia">Chapter I</a></span></li>
     <li id="d15"><span class="num">15</span><input type="checkbox" id="cb-d15" aria-label="Decision 15 done"><span class="what"><b>Mark three links as unproven</b>: Perviz Andrews as Asa&rsquo;s son; Ezra and Betsey Eastman as James H. Eastman&rsquo;s parents; the Viles descent from Thomas Voils and Wales.<span class="why">No record supports them; one rests on a single web page.</span></span><span class="side"><span class="cert c-lead">Lead</span><a href="#yankees">Chapter III</a></span></li>
     <li id="d16"><span class="num">16</span><input type="checkbox" id="cb-d16" aria-label="Decision 16 done"><span class="what"><b>Correct dates and places</b>: Tage Hugo born in Åby parish; Michael Ryan of Helvetia, buried at Verboort; his marriage at Templederry, not Nenagh town; Mary Bourke baptised 19 Mar 1862 (drop 25 Mar); Catherine Spellman died 4 Jan 1897 at Lincoln; Marcus Callely born c. 1852; Mary Spellman Callely died 13 Oct 1954 (drop 1945); the Schmidts&rsquo; Sankt Wendel in Prussia, not Alsace-Lorraine; Henry Banta married 24 Jan 1751; Benjamin Wilson died 1804; Josette Ouimet baptised at Saint-Eustache on 25 July 1773; Mary A. Defoe living in September 1850, so not dead about 1847; blank the copied 1 Mar 1687 births of the Coveys.<span class="why">Each is footnoted in its chapter.</span></span><span class="side"><a href="#sweden-ireland">Chapters II&ndash;VI</a></span></li>
   </ol>
@@ -1875,7 +1890,7 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
   </ol>
   <p class="group-label">Change Gottfried&rsquo;s parents</p>
   <ol class="decisions">
-    <li id="d18"><span class="num">18</span><input type="checkbox" id="cb-d18" aria-label="Decision 18 done"><span class="what"><b>Gottfried Strehlke: make Christian Strelke, smith, and Eva his parents</b>; born 2 December 1795 at Gross Palubin, baptised 6 December. Unlink Adam and Constantia, give them their son Gottlieb (baptised 26 December 1798), and set Adam&rsquo;s death to 27 February 1841. Keep them in the tree as probable kin, and add Gottfried&rsquo;s sisters Constantia (1792), Eleonora (1798), Florentina (1801) and Anna Catharina (died 1807).<span class="why">His baptism, Neu Paleschken 1795 no. 17, names his parents, with Adam as godfather.</span></span><span class="side"><span class="cert c-ok">Confirmed</span><a href="#prussia">Chapter I</a></span></li>
+    <li id="d18"><span class="num">18</span><input type="checkbox" id="cb-d18" aria-label="Decision 18 done"><span class="what"><b>Gottfried Strehlke: make Christian Strelke, smith, and Eva his parents</b>; born 2 December 1795 at Gross Palubin, baptised 6 December. Unlink Adam and Constantia, give them their son Gottlieb (baptised 26 December 1798), and set Adam&rsquo;s death to 27 February 1841. Keep them in the tree as probable kin, and add Gottfried&rsquo;s sisters Constantia (1792), Eleonora (1798), Florentina (1801) and Anna Catharina (died 1807).<span class="why">His baptism, Neu Paleschken 1795 no. 17, names his parents, with Adam as godfather. Eva&rsquo;s burial gives her maiden name and death on 27 October 1831.</span></span><span class="side"><span class="cert c-ok">Confirmed</span><a href="#prussia">Chapter I</a></span></li>
   </ol>
 </section>
 
@@ -1889,7 +1904,7 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
   </div>
   <ol class="steps">
     <li><b>Two marriages would finish the Perrot chain:</b> Nicolas Dufault and Marie-Anne Guildry, L&rsquo;Assomption, 14 September 1767, which should name his parents<sup class="fn"><a href="#n5">5</a></sup>; and François Dufaut and Françoise Perrot, Cap-de-la-Madeleine, 1706, which should name hers. First, though, Joseph Dufault and Josephte Lemire <i>dit</i> Marsolais, Saint-Roch-de-l&rsquo;Achigan, 23 January 1804, on which the chain depends.<sup class="fn"><a href="#n82">82</a></sup></li>
-    <li><b>Christian Strelke, smith of Gross Palubin, and Eva</b>: two Christian Strelckes were buried in the parish, in 1811 aged 53 and in 1820 aged 54, and an Eva in 1809.<sup class="fn"><a href="#n77">77</a></sup> The burial entries may give his trade and heirs. No marriage is indexed.<sup class="fn"><a href="#n12">12</a></sup></li>
+    <li><b>Christian Strelke, smith of Gross Palubin</b>: compare two indexed burials (1811 and 1820) with the smith&rsquo;s trade and village.<sup class="fn"><a href="#n77">77</a></sup> His wife Eva, n&eacute;e Strelke, was already widowed when she died in 1831.<sup class="fn"><a href="#n86">86</a></sup> The Berlin archive lists a gap in the parish&rsquo;s marriage registers for 1776&ndash;1810.<sup class="fn"><a href="#n87">87</a></sup></li>
     <li><b>The marriage of John Ryan and Honora Crowe</b>, before 1842, in Templederry or a neighbouring parish.<sup class="fn"><a href="#n75">75</a></sup></li>
     <li><b>Paternopoli, 1894 marriage supporting papers (Allegati)</b> (Antenati).<sup class="fn"><a href="#n63">63</a></sup> They should hold both birth extracts and the court paper on Carmine Sarno&rsquo;s absence. Consolata Mattia&rsquo;s death act may name her mother.</li>
     <li><b>John and Catherine Cruger (Kruger, Kreuger) in Upper Canada</b>, about 1800&ndash;1835: Catherine&rsquo;s baptism about 1807, and her marriage to Francis Defoe about 1832.<sup class="fn"><a href="#n72">72</a></sup></li>
@@ -1913,7 +1928,7 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
     <li id="q2"><p class="q">Arrivals in America: Where is Jean Houymet (Ouimet) ? Arrived in New France ~1656 (Born in Evigny {near Reims): Champagne, France)</p><p class="a"><span class="cert c-strong">Corrected</span> He was left out by oversight. He is in it now, and on the map. The tree already had him, as Josette Ouimet&rsquo;s great-grandfather. The genealogies found call his birthplace Vrigny, a village beside Reims, and put his crossing in 1659 or simply by 1660; he married at Château-Richer in October 1660.<sup class="fn"><a href="#n67">67</a></sup> The year of his arrival is still open.</p><p class="see">In the text: <a href="#t-arrivals">Introduction, first arrivals</a> &middot; <a href="#t-houymet">Chapter II, Jean Houymet</a></p></li>
     <li id="q3"><p class="q">Lucy DeFoe was the brother of Harry Defoe. Joseph was their father. His father was Francis (born Francois).</p><p class="a"><span class="cert c-strong">Corrected</span> The report had made Harry Joseph&rsquo;s brother, which was wrong. Harry and Lucy were brother and sister, the children of Joseph Defoe and Lucy Covey; the 1892 county history lists both.<sup class="fn"><a href="#n25">25</a></sup> Francis was Joseph&rsquo;s father, and the tree records him as François.</p><p class="see">In the text: <a href="#t-defoe">Chapter II, the Defoes</a></p></li>
     <li id="q4"><p class="q">Strehlke origins: There is a hamlet near Gross Palubin which is called Strehlkau.</p><p class="a"><span class="cert c-ok">Confirmed</span> There is. A gazetteer of the former German east lists Strehlkau in Kreis Berent, now Strzelki, and the modern map puts it about 1.7 km from Pałubin.<sup class="fn"><a href="#n66">66</a></sup> The parish register has it as Strelkau in 1798<sup class="fn"><a href="#n76">76</a></sup> and names it as a home in 1851, with an Engler among its people.<sup class="fn"><a href="#n71">71</a></sup> Whether it gave the family its name is still open.</p><p class="see">In the text: <a href="#t-strehlkau">Chapter I, Strehlkau</a></p></li>
-    <li id="q5"><p class="q">Frederich Pischel and the Iron Brigade Band were at Gettysburg.</p><p class="a"><span class="cert c-prob">Probable</span> The evidence agrees. His memorial, which cites no source, says he re-enlisted on 25 December 1862, was appointed leader of the band, and took part in Gettysburg.<sup class="fn"><a href="#n46">46</a></sup> A soldier&rsquo;s account has the brigade band playing as the fighting began.<sup class="fn"><a href="#n68">68</a></sup> A muster roll would confirm that he was with it. It is now in the text.</p><p class="see">In the text: <a href="#t-pischel">Chapter I, the Pischels</a></p></li>
+    <li id="q5"><p class="q">Frederich Pischel and the Iron Brigade Band were at Gettysburg.</p><p class="a"><span class="cert c-ok">Documented</span> Wisconsin&rsquo;s official roster records Fred Pueschel as band leader during the Gettysburg campaign.<sup class="fn"><a href="#n90">90</a></sup> His 1914 Illinois Grand Army of the Republic profile expressly names Gettysburg and identifies his portrait.<sup class="fn"><a href="#n46">46</a></sup></p><p class="see">In the text: <a href="#t-pischel">Chapter I, the Pischels</a></p></li>
     <li id="q6"><p class="q">Why does the picture of Joseph Defoe &amp; Lucy Covery say Identification unsure ?</p><p class="a"><span class="cert c-strong">Corrected</span> Because the caption was missed. The photograph is on Joseph&rsquo;s Find a Grave memorial, where it is captioned &ldquo;with wife Lucy Ann Covey&rdquo;.<sup class="fn"><a href="#n45">45</a></sup> The label has been changed. The date of about 1870 remains an estimate.</p><p class="see">In the text: <a href="#t-photo">Chapter II, the photograph</a></p></li>
     <li id="q7"><p class="q">Open questions for me are firm death dates for Joseph Dufault (DeFoe) and Josette Ouimet.</p><p class="a"><span class="cert c-lead">Open</span> Neither has been found, but the tree&rsquo;s items have now been read, and they leave the dates wider, not narrower. Josette was living on 14 September 1814, when Francis was baptised at St George&rsquo;s, Kingston.<sup class="fn"><a href="#n79">79</a></sup> The 1816 marriage, of Joseph Defoe and Mary Cushing by banns on 9 December, does not call him a widower, so it does not show that she had died, or that he is the same man.<sup class="fn"><a href="#n79">79</a></sup> The other item is a list of letters lying at the Kingston post office on 5 January 1816, with one for &ldquo;Dufault Joseph&rdquo;; it suggests he was thought to be there, no more.<sup class="fn"><a href="#n80">80</a></sup> A page of a Rusnell family book adds that Josette&rsquo;s first husband, Antoine Rossignol, drowned while fishing on 31 October 1811, and that &ldquo;Gosetta remarried, with the second husband drowning also&rdquo;.<sup class="fn"><a href="#n81">81</a></sup> <span class="cert c-lead">Lead</span> If that husband was Joseph, and he drowned before December 1816, the Cushing groom is another man. It also reads as if she outlived him, in which case the tree&rsquo;s &ldquo;about 1815&rdquo; is too early for her and the 1843 at Uxbridge, near where her sons settled, comes back into play. <span class="cert c-poss">Possible</span></p><div class="docs"><h5>Records that would settle it</h5>
 <span class="sub">Josette Ouimet</span><ul>
@@ -1943,11 +1958,11 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
   </ol>
   <p class="group-label" id="open-questions">Open questions</p>
   <ol class="steps">
-    <li><b>Who were the parents of Christian Strelke and Eva, was she born a Strelke, and was Adam his brother?</b> Their burials (1809, and 1811 or 1820) and a marriage before 1792. <a href="#t-adam">Chapter I</a></li>
+    <li><b>Who were the parents of Christian and Eva Strelke, and was Adam Christian&rsquo;s brother?</b> Compare the possible burials for Christian and check neighbouring parishes for a marriage before 1792. <a href="#t-adam">Chapter I</a></li>
     <li><b>When did Jean Houymet cross, and where was he born?</b> Brian has about 1656 and Evigny; the genealogies found have 1659 or by 1660, and Vrigny. His 1660 marriage record and the indexes of early emigrants are the places to look. <a href="#q2">Note 2</a></li>
     <li><b>Did Strehlkau give the Strehlkes their name?</b> Land or church records naming a Strehlke there, earlier than any elsewhere in the parish, would show it. <a href="#q4">Note 4</a></li>
     <li><b>When did Joseph Dufault and Josette Ouimet die?</b> The tree&rsquo;s 1816 items have been read and do not say. The August 1814 marriage bond, steamboat lists, and a drowning at Kingston. <a href="#q7">Note 7</a></li>
-    <li><b>Was Frederick Pischel at Gettysburg in person?</b> A muster roll or pension file for the Iron Brigade Band. <a href="#q5">Note 5</a></li>
+    <li><b>Can a wartime record place Frederick Pischel at Gettysburg in person?</b> His 1914 veterans&rsquo; roster names Gettysburg; a dated band record or letter could add a firsthand account. <a href="#q5">Note 5</a></li>
     <li><b>Are the Joseph Defeau and Josette Wimet who married at Kingston in 1814 the Joseph Dufaux baptised in 1782 and the Josette Ouimet baptised in 1773?</b> First, the marriage of 23 January 1804 at Saint-Roch-de-l&rsquo;Achigan that an online tree gives that Joseph. <a href="#q9">Note 9</a></li>
     <li><b>Where did John and Catherine Cruger come from, and what was her maiden name?</b> Church and land records of Upper Canada before 1835. <a href="#q9">Note 9</a></li>
   </ol>
@@ -2036,8 +2051,8 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
     <li id="n6">&ldquo;Boulduc, Louis&rdquo;, <i>Dictionary of Canadian Biography</i>, vol. 2. <a href="https://www.biographi.ca/en/bio/boulduc_louis_2E.html" target="_blank" rel="noopener">biographi.ca/en/bio/boulduc_louis_2E.html</a></li>
     <li id="n7">Tourouvre-Perche pioneers, &ldquo;Mathurin Gagnon and Françoise Gotreau&rdquo;, citing Fichier Origine no. 241624. <a href="https://www.tfcg.ca/mathuringagnon-and-francoisegotreau" target="_blank" rel="noopener">tfcg.ca</a></li>
     <li id="n8">Tourouvre-Perche pioneers, &ldquo;Nicolas Perrot and Madeleine Raclos&rdquo;. <a href="https://tfcg.ca/nicolas-perrot-and-madeleine-raclos" target="_blank" rel="noopener">tfcg.ca/nicolas-perrot-and-madeleine-raclos</a></li>
-    <li id="n9">A. W. Bowen &amp; Co., <i>Progressive Men of Western Colorado</i> (Chicago, 1905), p. 38. <a href="https://archive.org/details/coloradoprogress00awborich" target="_blank" rel="noopener">archive.org/details/coloradoprogress00awborich</a>; transcription at <a href="https://www.cogenweb.org/Archives/rioblanco/bios/strhlkjl.txt" target="_blank" rel="noopener">cogenweb.org</a>.</li>
-    <li id="n10">Obituary of Julius Strehlke, 1904, Rio Blanco County, Colorado. <a href="https://www.cogenweb.org/Archives/rioblanco/obits/s/strehlkej.txt" target="_blank" rel="noopener">cogenweb.org</a></li>
+    <li id="n9">A. W. Bowen &amp; Co., <i>Progressive Men of Western Colorado</i> (Chicago, 1905), &ldquo;Julius L. Strehlke,&rdquo; pp. 38&ndash;39. <a href="https://archive.org/details/coloradoprogress00awborich/page/38/mode/2up" target="_blank" rel="noopener">Internet Archive page images</a>.</li>
+    <li id="n10">Obituary of Julius Strehlke, <i>The Meeker Herald</i> (Meeker, Colorado), 4 June 1904, p. 4, col. 3, Library of Congress LCCN sn90051081. The obituary says he died on Tuesday morning (31 May); the 1905 biography gives the calendar date. <a href="https://tile.loc.gov/image-services/iiif/service:ndnp:cohi:batch_cohi_halfway_ver01:data:sn90051081:00383341541:1904060401:0996/full/full/0/default.jpg" target="_blank" rel="noopener">Library of Congress page scan</a>.</li>
     <li id="n11">Find a Grave, memorial 57541346 (&ldquo;Ferdinand Julius Strehlke&rdquo;). <a href="https://www.findagrave.com/memorial/57541346" target="_blank" rel="noopener">findagrave.com/memorial/57541346</a></li>
     <li id="n12">Archion, Evangelisches Zentralarchiv, Kreis Berent, Neu Paleschken registers. <a href="https://www.archion.de/en/alle-archive/berlin-/-brandenburg/evangelisches-zentralarchiv-in-berlin/kreis-berent-provinz-westpreussen/neu-paleschken" target="_blank" rel="noopener">archion.de</a></li>
     <li id="n13">William Remus, Gross Pallubin family pages (Neu Paleschken marriages, 1875 no. 12). <a href="https://williamremus.com/genes/WPrussia/Pallubin/" target="_blank" rel="noopener">williamremus.com</a>. Not found again on a second visit; recheck.</li>
@@ -2073,7 +2088,7 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
     <li id="n43">Find a Grave, Thomas Spellman, Beatrice, Nebraska, memorial 134056786. <a href="https://www.findagrave.com/memorial/134056786" target="_blank" rel="noopener">findagrave.com/memorial/134056786</a></li>
     <li id="n44">Find a Grave, George Hollis Whitehouse (1871&ndash;1964), memorial 196293651, photographs contributed by Helen DeFoe. <a href="https://www.findagrave.com/memorial/196293651" target="_blank" rel="noopener">findagrave.com/memorial/196293651</a></li>
     <li id="n45">Find a Grave, Joseph Defoe (1846&ndash;1923), memorial 103202783, photograph contributed by Helen DeFoe; captioned &ldquo;with wife Lucy Ann Covey&rdquo;. <a href="https://www.findagrave.com/memorial/103202783" target="_blank" rel="noopener">findagrave.com/memorial/103202783</a></li>
-    <li id="n46">Find a Grave, Frederick J. Pischel (1840&ndash;1921), memorial 188512738, photograph contributed by M. H. Barksdale. <a href="https://www.findagrave.com/memorial/188512738" target="_blank" rel="noopener">findagrave.com/memorial/188512738</a></li>
+    <li id="n46">W. C. Shaw, <i>Illustrated Roster of the Department of Illinois, Grand Army of the Republic</i> (1914), p. 71, Fred J. Pischel, George H. Thomas Post No. 5. <a href="https://www.grantcamp.org/uploads/8/2/4/6/82468692/illinois_gar_roster.pdf#page=75" target="_blank" rel="noopener">Printed profile and portrait</a>. The same portrait appears on <a href="https://www.findagrave.com/memorial/188512738" target="_blank" rel="noopener">Find a Grave memorial 188512738</a>.</li>
     <li id="n47">Find a Grave, Marcus Callely (d. 1897), memorial 133908993, photograph contributed by Deb Davidson. <a href="https://www.findagrave.com/memorial/133908993" target="_blank" rel="noopener">findagrave.com/memorial/133908993</a></li>
     <li id="n48">Wikimedia Commons, &ldquo;Nicholas Perrot, by Lester W. Bentley, 1942.jpg&rdquo;, a study for the De Pere, Wisconsin, post-office mural; public domain. <a href="https://commons.wikimedia.org/wiki/File:Nicholas_Perrot,_by_Lester_W._Bentley,_1942.jpg" target="_blank" rel="noopener">commons.wikimedia.org</a></li>
     <li id="n49">Maps (all maps in this report): Natural Earth 1:10m countries, land borders, coastlines, lakes and rivers (public domain), <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">naturalearthdata.com</a>; detail rivers, streams, lakes and village positions from <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> (&copy; OpenStreetMap contributors, ODbL); elevation lines on the detail maps from Mapzen/AWS Terrain Tiles. Borders are today&rsquo;s. The Kashubia shading is approximate. Gross Pallubin is today&rsquo;s Pałubin, Neu Paleschken is Nowe Polaszki and Berent is Kościerzyna.</li>
@@ -2113,6 +2128,11 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
     <li id="n83">Marriage of Nicolas Dufeau and Marie-Louise Rousso, 11 April 1782, Saint-Jacques-de-l&rsquo;Achigan, on a slip laid over fol. 29. Witnesses: Louis Dufeau, father, Louis and Paschal Dufeau, brothers, Jean Guildry, father-in-law; for the bride Jean-Baptiste Rousso, father, Nicolas Le Mire <i>dit</i> Marsolet and Fran&ccedil;ois Cadoc (?), friends. FamilySearch, <a href="https://www.familysearch.org/ark:/61903/3:1:3QSQ-G99Q-SS4R" target="_blank" rel="noopener">image 460</a>.</li>
     <li id="n84">Baptism of Marie-Josephe Ouimette, 25 July 1773, Saint-Eustache; baptised conditionally; the parents seem to be described as of Sainte-Rose. FamilySearch, <a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-L993-8X6F" target="_blank" rel="noopener">image 49</a> (<a href="https://www.familysearch.org/ark:/61903/1:1:X43T-F3LM" target="_blank" rel="noopener">index</a>).</li>
     <li id="n85">US census, 7 September 1850, Hampton Township, Saginaw County, Michigan, dwelling 421, family 436. FamilySearch, <a href="https://www.familysearch.org/ark:/61903/3:1:S3HY-6QZ9-RCD" target="_blank" rel="noopener">image</a>.</li>
+    <li id="n86">Neu Paleschken Lutheran parish, 1831 deaths, entry 79, p. 144, Eva Strelke of Palubin. State Archive in Gdańsk, fonds 10/3505/0, unit 1, <a href="https://genbaza.pl/metryki/x6b6ws1sm3/ap-gdansk-10/nowe-polaszki-ew-3505/0001-1823-1835/80" target="_blank" rel="noopener">GenBaza frame 80</a>.</li>
+    <li id="n87">Evangelisches Zentralarchiv in Berlin, <a href="https://www.ezab.de/familienforschung-1/liste-unserer-kirchenbuecher/detailseite-kirchenbuch/neu-paleschken-kreis-berent-westpreussen/" target="_blank" rel="noopener">Neu Paleschken parish-register inventory</a>. It lists marriages through 1775 and then from 1811.</li>
+    <li id="n88">Neu Paleschken Lutheran parish, court duplicate, 1829 baptisms, entry 59, p. 33. State Archive in Gdańsk, fonds 10/3505/0, unit 1, <a href="https://genbaza.pl/metryki/x6b6ws1sm3/ap-gdansk-10/nowe-polaszki-ew-3505/0001-1823-1835/19" target="_blank" rel="noopener">GenBaza frame 19</a>. The <a href="https://gw.geneanet.org/thjoerk?lang=de&amp;n=strehlke&amp;p=carl+julius" target="_blank" rel="noopener">Geneanet tree that assigns Carl Julius to Gottfried</a> points to the <a href="https://www.archion.de/de/viewer/?type=churchRegister&amp;uid=13574&amp;pageId=34182659" target="_blank" rel="noopener">parish register on Archion</a>, not compared here.</li>
+    <li id="n89">Brigham Young University&ndash;Idaho, Western States Marriage Record Index, <a href="https://archives.byui.edu/family-history/wsmri/562385/detail" target="_blank" rel="noopener">entry 562385</a>, Julius Leopold Strehlke and Ida Alwina Pischel, Gilpin County, Colorado. The index leaves the marriage place, book and page blank.</li>
+    <li id="n90">Wisconsin Adjutant General&rsquo;s Office, <i>Roster of Wisconsin Volunteers, War of the Rebellion, 1861&ndash;1865</i>, vol. 2 (Madison, 1886), p. 940, &ldquo;Iron Brigade Band,&rdquo; Fred Pueschel. <a href="https://archive.org/download/rosterofwisconsi02wisco/page/n947.jpg" target="_blank" rel="noopener">Printed roster page</a>.</li>
   </ol>
 </section>
 
@@ -2223,11 +2243,6 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
       root: ['Michael Ryan','1848–1905','m','known'],
       below: [['Nora Catherine Ryan','1897–1994','f','known'], ['Donald Hugo Johnson','1931–2017','m','known']],
       more: 'Alexander’s mother, then Alexander' },
-    strelke: { rel: '4th great-grandfather',
-      p: [['Christian Strelke','smith, Gross Palubin','m','fixed','Record confirmed'], ['Eva Strelke','maiden name as written','f','fixed','Record confirmed']],
-      root: ['Gottfried Strehlke','1795–1856','m','known','Birth date corrected'],
-      below: [['Julius Leopold Strehlke','1837–1904','m','known'], ['Louis Ferdinand Strehlke','1874–1952','m','known']],
-      more: 'George Sr., George Jr., Brian, then Alexander' },
     banta: { rel: '7th great-grandfather',
       gp: [['Hendrick Banta','b. 1696','m','known'], ['Geertruy Terhune','b. 1694','f','known'], ['Samuel Demarest','b. 1707','m','new','Strong source'], ['Lea Demarest','b. 1713','f','new','Strong source']],
       p: [['Henry Banta','b. 1721','m','known'], ['Antie Demarest','bp. 1733','f','fixed','Strong source']],
@@ -2279,7 +2294,7 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
       if (kind === 'new') c.appendChild(el('span', 'tag new', 'New'));
       if (kind === 'fixed' || /corrected|merge|twice/i.test(note)) c.appendChild(el('span', 'tag fixed', kind === 'fixed' ? 'Fixed' : (/twice/i.test(note) ? 'Link' : (/merge/i.test(note) ? 'Merge' : 'Fixed'))));
     }
-    c.dataset.rel = relLabel(n, g);
+    if (n != null) c.dataset.rel = relLabel(n, g);
     c.setAttribute('tabindex', '0');
     c.setAttribute('role', 'button');
     c.setAttribute('aria-haspopup', 'dialog');
@@ -2335,36 +2350,120 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
       links.push(u.length === 2 ? [u[0], u[1], nxt] : [u[0], null, nxt]);
     }
 
+    drawLinks(mount, grid, links);
+  }
+
+  function buildStrelke(mount) {
+    const rows = [
+      [
+        [5, ['Christian Strelke', 'Smith in Gross Palubin', 'm', 'fixed', 'Record confirmed'], '#n76 #n77', 'Father of Gottfried and his sisters'],
+        [11, ['Eva Strelke', 'd. 1831, aged 67', 'f', 'fixed', 'Record confirmed'], '#n76 #n86', 'Mother of Gottfried and his sisters'],
+      ],
+      [
+        [3, ['Constantia Strelke', 'b. 1792', 'f', 'new', 'Record confirmed'], '#n77', 'Gottfried’s sister', 'd18'],
+        [8, ['Gottfried Strehlke', '1795–1856', 'm', 'known', 'Birth date corrected'], '#n76 #n74', 'Son of Christian and Eva', 'd18', 'root'],
+        [10, ['Florentine Engler', 'm. 1822', 'f', 'known', 'Record confirmed'], '#n74', 'Gottfried’s wife'],
+        [12, ['Eleonora Strelke', 'b. 1798', 'f', 'new', 'Baptism page and index'], '#n77', 'Gottfried’s sister', 'd18'],
+        [14, ['Florentina Strelke', 'b. 1801', 'f', 'new', 'Record confirmed'], '#n77', 'Gottfried’s sister', 'd18'],
+        [16, ['Anna Catharina Strelke', 'd. 1807, age 3', 'f', 'new', 'Baptism and burial indexes'], '#n77', 'Gottfried’s sister', 'd18'],
+      ],
+      [
+        [1, ['Gottlieb Strehlke', 'b. 1823', 'm', 'new', 'Record confirmed'], '#n71 #n74', 'Julius’s brother', 'd17'],
+        [3, ['Johann August Strehlke', 'b. 1826', 'm', 'new', 'Record confirmed'], '#n71', 'Julius’s brother', 'd17'],
+        [5, ['Gottfried Strehlke (the younger)', 'b. 1827', 'm', 'known', 'Record confirmed'], '#n71', 'Julius’s brother'],
+        [7, ['Henriette Amalie Strehlke', 'b. Nov. 1831', 'f', 'known', 'Birth date corrected'], '#n71 #n74', 'Julius’s sister', 'd17'],
+        [9, ['Ferdinand Ludwig Strehlke', 'b. 1834', 'm', 'known', 'Strong inference'], '#n71 #n74 #n9', 'Julius’s likely brother', '', 'inferred', 'The baptism names Florentine Engler but gives the father’s first name as Gottlieb. Gottfried’s burial register lists a son Ferdinand, and Julius’s biography names a brother Ferdinand.'],
+        [11, ['Julius Leopold Strehlke', '1837–1904', 'm', 'known', 'Record confirmed'], '#n69 #n9', 'Son of Gottfried and Florentine', '', 'root'],
+        [13, ['Caroline Florentine Strehlke', 'b. 1840', 'f', 'known', 'Record confirmed'], '#n74', 'Julius’s sister'],
+        [15, ['Augustine Louise Strehlke', 'b. 1844', 'f', 'known', 'Record confirmed'], '#n74', 'Julius’s sister'],
+      ],
+      [
+        [11, ['Louis Ferdinand Strehlke', '1874–1952', 'm', 'known', '1905 biography'], '#n9', 'Julius’s son'],
+      ],
+    ];
+    const grid = el('div', 'gt-grid');
+    const [parents, family, children, [louis]] = rows.map((row, index) => row.map(
+      ([column, details, refs, relation, decision, style, caption]) => {
+        const person = card(details, column, index + 1, null, style);
+        person.dataset.refs = refs;
+        person.dataset.familyRel = relation;
+        if (decision) person.dataset.decision = decision;
+        if (caption) person.dataset.caption = caption;
+        grid.appendChild(person);
+        return person;
+      }
+    ));
+    const more = el('div', 'gt-more', 'Later Strehlke generations');
+    more.style.gridRow = rows.length + 1;
+    grid.appendChild(more);
+
+    const [, gottfried, florentine] = family;
+    const julius = children[5];
+    drawLinks(mount, grid, [
+      [...parents, family.filter((person) => person !== florentine)],
+      [gottfried, florentine, children],
+      [julius, null, louis],
+      [louis, null, more],
+    ]);
+
+    const scroller = mount.parentElement;
+    const lineCenter = (gottfried.offsetLeft + julius.offsetLeft + julius.offsetWidth) / 2;
+    scroller.scrollLeft = lineCenter - scroller.clientWidth / 2;
+  }
+
+  function drawLinks(mount, grid, links) {
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'gt-lines'); svg.setAttribute('aria-hidden', 'true');
+    var solid = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    var inferred = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    inferred.setAttribute('class', 'inferred');
+    svg.append(solid, inferred);
     mount.appendChild(svg);
     mount.appendChild(grid);
 
     function draw() {
       var box = mount.getBoundingClientRect();
-      var d = '';
+      var d = '', dashed = '';
       function r(e) { var b = e.getBoundingClientRect(); return { cx: b.left - box.left + b.width / 2, top: b.top - box.top, bottom: b.bottom - box.top }; }
       links.forEach(function (L) {
-        var a = r(L[0]), c = r(L[2]);
+        var a = r(L[0]);
         if (L[1]) {
           var b = r(L[1]);
-          var y = Math.max(a.bottom, b.bottom) + (c.top - Math.max(a.bottom, b.bottom)) / 2;
+          var children = [].concat(L[2]);
+          var positions = children.map(r);
+          var y = (Math.max(a.bottom, b.bottom) + Math.min(...positions.map((c) => c.top))) / 2;
           var mid = (a.cx + b.cx) / 2;
           d += 'M' + a.cx + ' ' + a.bottom + 'V' + y + 'H' + b.cx + 'V' + b.bottom;
-          d += 'M' + mid + ' ' + y + 'H' + c.cx + 'V' + c.top;
+          var confirmed = positions.filter((c, i) => !children[i].classList.contains('inferred'));
+          var left = Math.min(mid, ...confirmed.map((c) => c.cx));
+          var right = Math.max(mid, ...confirmed.map((c) => c.cx));
+          d += 'M' + left + ' ' + y + 'H' + right;
+          positions.forEach((c, i) => {
+            if (children[i].classList.contains('inferred')) {
+              var start = Math.min(right, Math.max(left, c.cx));
+              dashed += 'M' + start + ' ' + y + 'H' + c.cx + 'V' + c.top;
+            } else {
+              d += 'M' + c.cx + ' ' + y + 'V' + c.top;
+            }
+          });
         } else {
+          var c = r(L[2]);
           var y2 = a.bottom + (c.top - a.bottom) / 2;
           d += 'M' + a.cx + ' ' + a.bottom + 'V' + y2 + 'H' + c.cx + 'V' + c.top;
         }
       });
-      svg.innerHTML = '<path d="' + d + '"/>';
+      solid.setAttribute('d', d);
+      inferred.setAttribute('d', dashed);
     }
     draw();
     if (window.ResizeObserver) new ResizeObserver(draw).observe(mount); else window.addEventListener('resize', draw);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   }
 
-  document.querySelectorAll('.gt[data-tree]').forEach(build);
+  document.querySelectorAll('.gt[data-tree]').forEach(function (mount) {
+    if (mount.dataset.tree === 'strelke') buildStrelke(mount);
+    else build(mount);
+  });
 })();
 </script>
 
@@ -2384,7 +2483,7 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
 
   var CHANGES = {
     'Christian Strelke': { was: ['Adam Strehlke', 'Innkeeper of Niedamowo, listed as Gottfried’s father'], now: ['Christian Strelke', 'Smith at Gross Palubin (Palbin) in 1795'], why: 'Named as father in Gottfried’s baptism, Neu Paleschken 1795 no. 17. Adam is named there as a godfather; the child of 1798 in the tree is Adam’s son Gottlieb.' },
-    'Eva Strelke': { was: ['Constantia Achendorf', 'Listed as Gottfried’s mother'], now: ['Eva, née Strelke', 'Wife of Christian Strelke, 1795'], why: 'Named as mother in the same baptism. Her maiden name is written Strelke in four entries, 1792–1801; the clerk may have used her husband’s surname.' },
+    'Eva Strelke': { was: ['Constantia Achendorf', 'Listed as Gottfried’s mother'], now: ['Eva, née Strelke', 'Died 27 October 1831'], why: 'Gottfried’s baptism names her as his mother. Her 1831 burial independently gives her maiden name and identifies her as the widow of Christian Strelke, smith of Palubin.' },
     'Gottfried Strehlke': { was: ['Born 23 Dec 1798', 'Niedamowo; baptised 26 Dec 1798'], now: ['Born 2 Dec 1795', 'Gross Palubin; baptised 6 Dec 1795'], why: 'His baptism, Neu Paleschken 1795 no. 17, agrees to the day with his age at burial in 1856. The 1798 baptism is of Adam’s son Gottlieb.' },
     'Carmine Sarno': { was: ['Carmeno Sarni', 'Placeholder page: no dates, place given only as “Italy”'], now: ['Carmine Sarno', 'Farm labourer, about 38 in 1876, of Paternopoli'], why: 'Named as Mattio’s father in Mattio’s birth act (Paternopoli, no. 42 of 1876).' },
     'Carmela Lapio': { was: ['Carmenella L’Apio', 'Placeholder page: no dates'], now: ['Carmela Lapio', 'About 36 in 1876, of Paternopoli'], why: 'Named as Mattio’s mother in the same birth act. Lapio is the surname; “L’Apio” was a misreading.' },
@@ -2466,6 +2565,7 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
 
     html += '<dl class="sp-facts">';
     if (pc.dataset.rel) html += '<dt>To Alexander</dt><dd>' + esc(pc.dataset.rel) + '</dd>';
+    if (pc.dataset.familyRel) html += '<dt>Relationship</dt><dd>' + esc(pc.dataset.familyRel) + '</dd>';
     if (pc.dataset.child) html += '<dt>' + (g === 'f' ? 'Mother of' : g === 'm' ? 'Father of' : 'Parent of') + '</dt><dd>' + esc(pc.dataset.child) + '</dd>';
     if (cf && kind !== 'open') html += '<dt>Certainty</dt><dd>' + esc(cf) + '</dd>';
     html += '</dl>';
@@ -2474,13 +2574,13 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
       'new': 'This person is not in the Ancestry tree yet. The research found them in the source below.',
       fixed: 'The tree has a different name or date here. The source below gives this version.',
       open: 'No source found so far names this person. The empty slot shows where the next search should start.',
-      known: pc.closest('.biography') ? 'This person is shown here to explain their relationship to the subject.' : 'This person is already in the Ancestry tree. They are shown here so the new ancestors have a place to attach.'
+      known: pc.dataset.familyRel || pc.closest('.biography') ? 'This person is shown here to explain their relationship to the subject.' : 'This person is already in the Ancestry tree. They are shown here so the new ancestors have a place to attach.'
     }[kind];
     if (cf && CERT[cf]) what += ' ' + CERT[cf];
     if (cf && !CERT[cf] && kind === 'known') what += ' Note: ' + cf + '.';
     html += '<div class="sp-sec"><h4>What this means</h4><p>' + esc(what) + '</p></div>';
 
-    var dId = DECISION_BY_NAME[name] || (kind === 'new' ? 'd9' : null);
+    var dId = pc.dataset.decision || DECISION_BY_NAME[name] || (kind === 'new' ? 'd9' : null);
     var dLi = dId ? document.getElementById(dId) : null;
     if (dLi) {
       var num = text(dLi, '.num'), b = text(dLi, '.what b');
