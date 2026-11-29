@@ -8,3 +8,5 @@
 @media(max-width:700px){.hero,.reading{grid-template-columns:1fr;gap:20px}.hero{padding-top:30px}.groups{grid-template-columns:1fr;gap:26px}.map-figure{padding:15px}.section{padding-top:34px}.footer{margin-top:42px}}
 .article-card{display:grid;grid-template-columns:minmax(220px,38%) 1fr;gap:26px;border-top:4px solid var(--navy);background:var(--panel);padding:20px}.article-card figure{margin:0}.article-card img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover}.article-card figcaption{font:.75rem/1.4 var(--ui);color:var(--soft);margin-top:6px}.article-card h3{font:400 clamp(1.45rem,2.6vw,2rem)/1.12 var(--display);margin:5px 0 10px}.article-card p{margin:0 0 12px}.article-date{font:600 .78rem var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}@media(max-width:700px){.article-card{grid-template-columns:1fr;gap:16px}}
 .line-link .arrow{width:20px;height:20px;margin:2px 0 0 10px}
+
+.article-card + .article-card{margin-top:24px}.article-figure{margin:28px 0}.article-figure img{display:block;width:100%;height:auto}.article-figure figcaption{font:.78rem/1.45 var(--ui);color:var(--soft);margin-top:8px}
