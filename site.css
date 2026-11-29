@@ -75,10 +75,24 @@
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}.group{border-top:4px solid var(--c);padding-top:13px}.group h3{font:400 1.65rem/1.15 var(--display);margin:0}.group-note{font: .84rem var(--ui);color:var(--soft);margin:3px 0 12px}.line-link{display:block;border-top:1px solid var(--hair);padding:14px 4px;text-decoration:none;color:var(--ink)}.line-link:hover .line-name{text-decoration:underline;color:var(--navy)}.line-name{display:block;font:400 1.3rem/1.2 var(--display)}.line-desc{display:block;font: .88rem/1.4 var(--ui);color:var(--soft);margin-top:4px}.arrow{color:var(--navy);float:right;font-family:var(--ui)}.report-box{border-top:4px solid var(--navy);background:var(--panel);padding:22px 24px}.report-box p{max-width:46rem;margin:8px 0 14px}.report-link{font:600 .9rem var(--ui);text-transform:uppercase;letter-spacing:.06em}.footer{border-top:1px solid var(--hair);margin-top:60px;padding-top:14px;font:.78rem/1.5 var(--ui);color:var(--soft)}
 .reading{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px}.prose{max-width:42rem}.prose p{margin:0 0 18px}.prose h2{margin:34px 0 12px}.prose ul{padding-left:1.3em}.evidence{font:.9rem/1.5 var(--ui);background:var(--pale);padding:16px;align-self:start}.evidence p{margin:0 0 10px}.evidence p:last-child{margin:0}.back{font:600 .82rem var(--ui);text-transform:uppercase;letter-spacing:.06em}.read-links{border-top:1px solid var(--hair);margin-top:30px;padding-top:18px}.read-links a{display:block;margin:8px 0}
 @media(max-width:700px){.hero,.reading{grid-template-columns:1fr;gap:20px}.hero{padding-top:30px}.groups{grid-template-columns:1fr;gap:26px}.map-figure{padding:15px}.section{padding-top:34px}.footer{margin-top:42px}}
-.homepage > .section { padding-top: clamp(24px, 3.5vw, 36px); }
+.homepage-intro .hero { display: block; padding-bottom: 16px; }
+.homepage-intro .hero h1 { margin-bottom: 12px; }
+.homepage > .section, .homepage .homepage-map { padding-top: clamp(24px, 3.5vw, 36px); }
 .homepage .section-head { padding-top: 12px; }
 .homepage .tab { width: 26px; height: 3px; margin-bottom: 8px; }
 .homepage h2 { font-size: clamp(1.5rem, 2.6vw, 1.95rem); }
+@media (min-width: 840px) {
+  .homepage-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    gap: clamp(24px, 4vw, 48px);
+    padding-top: clamp(28px, 3.6vw, 42px);
+  }
+  .homepage-intro .hero { padding-top: 0; }
+  .homepage .homepage-map { padding-top: 0; }
+  .homepage-map .section-head { border-top: 0; padding-top: 0; }
+  .homepage-intro .tree-feature-link { grid-template-columns: minmax(0, 1fr) clamp(8rem, 15vw, 11.5rem); }
+}
 .recent-articles-head {
   display: flex;
   flex-wrap: wrap;
@@ -242,22 +256,31 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px clamp(10px, 1.5vw, 17px);
-  max-width: 49rem;
 }
 .homepage-biography-card .homepage-article-link {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 7px;
+  padding: clamp(7px, 1vw, 12px);
   border: 1px solid #d8dce1;
+  border-radius: 12px;
   background: #fff;
 }
 .homepage-biography-card .homepage-article-link:hover {
   border-color: #9dacc0;
   background: #fafbfd;
 }
+.homepage-biography-media {
+  display: grid;
+  justify-items: center;
+  padding: 7px;
+  border-radius: 8px;
+  background: #f5f4f1;
+}
 .homepage-biography-cover {
-  aspect-ratio: 3 / 4;
+  width: min(100%, 8.5rem);
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
 }
 .homepage-biography-cover img { object-position: center 36%; }
 .homepage-biography-copy {
@@ -311,12 +334,12 @@
   .homepage-article-card:nth-child(odd)::before { display: none; }
 }
 @media (max-width: 740px) {
-  .homepage-biography-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 32rem; }
+  .homepage-biography-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
   .recent-articles-head { column-gap: 10px; }
   .recent-articles-head .library-link { font-size: .85rem; }
-  .homepage-biography-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 20rem; }
+  .homepage-biography-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .library-empty { border-top: 1px solid var(--hair); padding-top: 16px; }
 .research-reference {
