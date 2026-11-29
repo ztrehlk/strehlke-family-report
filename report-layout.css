@@ -346,8 +346,9 @@ figcaption sup.fn a, .fig-pair .cap sup.fn a { display: inline; }
 .pc[tabindex]:focus-visible, .pc.is-active { outline: 2px solid var(--map); outline-offset: 2px; }
 .hint { font-family: var(--font-ui); font-size: 0.78rem; color: var(--map); display: inline-flex; align-items: center; gap: 6px; }
 .hint::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--map); box-shadow: 0 0 0 3px #dbe6fa; }
-.sheet-backdrop { position: fixed; inset: 0; background: rgba(20, 24, 30, 0.26); z-index: 40; }
-.sheet { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(410px, 100%); background: #ffffff; color: var(--ink); box-shadow: -10px 0 34px rgba(20, 24, 30, 0.14); overflow-y: auto; overscroll-behavior: contain; font-family: var(--font-ui); padding: calc(env(safe-area-inset-top, 0px) + 22px) max(22px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 28px) 24px; animation: sheet-in 0.2s ease-out; }
+/* The modal backdrop and drawer sit above the sticky site navigation (90). */
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(20, 24, 30, 0.26); z-index: 100; }
+.sheet { position: fixed; z-index: 101; top: 0; right: 0; bottom: 0; width: min(410px, 100%); background: #ffffff; color: var(--ink); box-shadow: -10px 0 34px rgba(20, 24, 30, 0.14); overflow-y: auto; overscroll-behavior: contain; font-family: var(--font-ui); padding: calc(env(safe-area-inset-top, 0px) + 22px) max(22px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 28px) 24px; animation: sheet-in 0.2s ease-out; }
 @keyframes sheet-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sheet-up { from { transform: translateY(32px); opacity: 0; } to { transform: none; opacity: 1; } }
 .sheet-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(12px, env(safe-area-inset-right, 0px)); width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d5d9de; background: #ffffff; color: var(--ink-soft); font-size: 1.15rem; line-height: 1; cursor: pointer; }

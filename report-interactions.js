@@ -318,7 +318,7 @@
       'new': 'This person is not in the Ancestry tree yet. The research found them in the source below.',
       fixed: 'The tree has a different name or date here. The source below gives this version.',
       open: 'No source found so far names this person. The empty slot shows where the next search should start.',
-      known: 'This person is already in the Ancestry tree. They are shown here so the new ancestors have a place to attach.'
+      known: pc.closest('.biography') ? 'This person is shown here to explain their relationship to the subject.' : 'This person is already in the Ancestry tree. They are shown here so the new ancestors have a place to attach.'
     }[kind];
     if (cf && CERT[cf]) what += ' ' + CERT[cf];
     if (cf && !CERT[cf] && kind === 'known') what += ' Note: ' + cf + '.';
@@ -334,7 +334,10 @@
     var refs = (pc.dataset.refs || '').split(' ').filter(Boolean);
     if (refs.length) {
       html += '<div class="sp-sec"><h4>Sources</h4><ol class="sp-sources">';
-      refs.forEach(function (r) { var li = document.querySelector(r); if (li) html += '<li value="' + li.value + '">' + li.innerHTML + '</li>'; });
+      refs.forEach(function (r) { var li = document.querySelector(r); if (li) {
+        var number = li.hasAttribute('value') ? li.value : Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+        html += '<li value="' + number + '">' + li.innerHTML + '</li>';
+      } });
       html += '</ol></div>';
     }
     if (pc.dataset.caption) html += '<div class="sp-sec"><h4>About this chart</h4><p>' + esc(pc.dataset.caption) + '</p></div>';

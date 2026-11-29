@@ -1,0 +1,42 @@
+.biography {
+  --font-ui: var(--ui);
+  --font-display: var(--display);
+  --ink-soft: var(--soft);
+  --map: #3366cc;
+}
+
+.biography sup.fn {
+  margin-left: 2px;
+  font: 600 .69em/0 var(--ui);
+}
+
+.biography .note-group { white-space: nowrap; }
+.biography sup.fn + sup.fn::before { content: ", "; color: var(--soft); }
+.biography sup.fn a { color: var(--navy); }
+.biography .fit { margin-bottom: 24px; }
+
+.biography-portrait { margin: 0 0 18px; }
+.biography-portrait img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 25rem;
+  height: auto;
+}
+.biography-portrait figcaption {
+  margin-top: 8px;
+  color: var(--soft);
+  font: .82rem/1.45 var(--ui);
+}
+
+.biography .article-references { margin-top: 36px; border-top: 1px solid var(--hair); }
+.biography .article-references ol { padding-left: 1.8rem; font: .96rem/1.5 var(--ui); }
+.biography .article-references li { padding-left: .25rem; margin-bottom: .8rem; overflow-wrap: anywhere; }
+.biography .article-references li::marker { font-weight: 600; color: var(--navy); }
+.biography .article-references li:target { background: var(--pale); }
+
+.sheet {
+  --font-ui: var(--ui);
+  --font-display: var(--display);
+  --ink-soft: var(--soft);
+}
