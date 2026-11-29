@@ -1,0 +1,17 @@
+.chapter-head h1 {
+  margin-bottom: 12px;
+}
+
+.report-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 32px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--hair);
+  font: 500 .9rem/1.5 var(--font-ui);
+}
+
+.article-sources .notes-list {
+  margin-top: 16px;
+}
