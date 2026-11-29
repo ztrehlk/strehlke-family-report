@@ -247,6 +247,7 @@ figure.tree figcaption { font-family: var(--font-ui); font-size: 0.78rem; color:
 .gt-branches .gt-more { grid-column: 8 / span 8; }
 .gt-scroll-hint { display: none; margin: 0 0 4px; font: 0.78rem var(--font-ui); color: var(--ink-soft); }
 @container (width < 844px) { .gt-scroll-hint { display: block; } }
+.gt-evidence { padding: 0; border: 0; background: none; font: inherit; color: var(--map); text-decoration: underline; text-underline-offset: 0.12em; cursor: pointer; }
 .gc { grid-column: span 2; justify-self: center; width: 100%; max-width: 112px; min-width: 0; position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; text-align: center; background: #ffffff; border: 1px solid #d5d9de; border-radius: 9px; padding: 9px 5px 8px; box-shadow: 0 1px 2px rgba(32, 33, 34, 0.07), 0 3px 8px rgba(32, 33, 34, 0.04); font-family: var(--font-ui); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .gc:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(32, 33, 34, 0.13); }
 .gc:focus-visible, .gc.is-active { outline: 2px solid var(--map); outline-offset: 2px; }

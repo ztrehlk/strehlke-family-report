@@ -188,8 +188,8 @@
   function buildStrelke(mount) {
     const rows = [
       [
-        [5, ['Christian Strelke', 'Smith in Gross Palubin', 'm', 'fixed', 'Record confirmed'], '#n76 #n77', 'Father of Gottfried and his sisters'],
-        [11, ['Eva Strelke', 'd. 1831, aged 67', 'f', 'fixed', 'Record confirmed'], '#n76 #n86', 'Mother of Gottfried and his sisters'],
+        [8, ['Christian Strelke', 'Smith in Gross Palubin', 'm', 'fixed', 'Record confirmed'], '#n76 #n86 #n96', 'Father of Gottfried and his sisters', '', '', 'He died before Eva in 1831. Adam stood godfather to Gottfried. Christian’s parents, siblings and relationship to Adam remain unverified.'],
+        [11, ['Eva Strelke', 'c. 1764–1831', 'f', 'fixed', 'Record confirmed'], '#n76 #n86 #n95 #n99', 'Mother of Gottfried and his sisters', '', '', 'Her burial age of 67 gives the approximate birth year. The entry lists one surviving son and one surviving daughter, both unnamed. No baptism in the pages examined could be identified as hers. Her parents and siblings remain unknown.'],
       ],
       [
         [3, ['Constantia Strelke', 'b. 1792', 'f', 'new', 'Record confirmed'], '#n77', 'Gottfried’s sister', 'd18'],
@@ -354,7 +354,7 @@
   function text(el, sel) { var x = el.querySelector(sel); return x ? x.textContent.trim() : ''; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
-  document.querySelectorAll('.gc').forEach(function (c) {
+  document.querySelectorAll('.gc, .gt-evidence').forEach(function (c) {
     c.addEventListener('click', function () { openFor(c); });
     c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openFor(c); } });
   });
