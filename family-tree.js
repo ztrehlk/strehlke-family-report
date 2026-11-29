@@ -106,18 +106,15 @@
   }
 
   function layout(branch) {
-    const maxDepth = branch ? Infinity : 3;
     const generations = [];
     function build(id, depth, child, role) {
       const person = people.get(id);
       const family = branch || memberBranches.get(id)?.[0];
       const node = { person, depth, child, role, family, x: 0, y: 0, parents: [] };
       (generations[depth] ??= []).push(node);
-      if (depth < maxDepth) {
-        for (const parentRole of roles) {
-          const link = person.parents?.[parentRole];
-          if (link) node.parents.push(build(link.id, depth + 1, node, parentRole));
-        }
+      for (const parentRole of roles) {
+        const link = person.parents?.[parentRole];
+        if (link) node.parents.push(build(link.id, depth + 1, node, parentRole));
       }
       return node;
     }
@@ -168,9 +165,8 @@
   function draw(branch) {
     graph = layout(branch);
     const unique = new Set(graph.nodes.map(node => node.person.id));
-    const total = data.people.filter(person => !person.private).length;
     const historical = [...unique].filter(id => !people.get(id).private).length;
-    byId('tree-count').textContent = branch ? historical + ' historical people' : total + ' historical people across four branches';
+    byId('tree-count').textContent = historical + ' historical people · ' + graph.generations.length + ' generations';
     const edges = svg('svg', {
       class: 'tree-edges', width: graph.width, height: graph.height, 'aria-hidden': 'true'
     });
@@ -277,7 +273,7 @@
       const percent = Math.round(camera.scale * 100) + '%';
       const output = byId('tree-zoom');
       if (output.value !== percent) output.value = percent;
-      zoomOut.disabled = camera.scale <= limits.min;
+      zoomOut.disabled = camera.scale <= minimumScale();
       zoomIn.disabled = camera.scale >= limits.max;
     });
   }
@@ -298,17 +294,30 @@
   }
 
   function setScale(value, x = area.width / 2, y = area.height / 2, oldX = x, oldY = y) {
-    const next = Math.min(limits.max, Math.max(limits.min, value));
+    const next = Math.min(limits.max, Math.max(minimumScale(), value));
     const ratio = next / camera.scale;
     camera.scale = next;
     move(x - (oldX - camera.x) * ratio, y - (oldY - camera.y) * ratio);
   }
 
+  function fitScale(width, height) {
+    return Math.min(1.25,
+      (area.width - Math.min(100, area.width * .14)) / width,
+      (area.height - Math.min(80, area.height * .19)) / height);
+  }
+
+  function minimumScale() {
+    return Math.min(limits.min, fitScale(graph.width, graph.height));
+  }
+
+  function frame(left, top, width, height) {
+    camera.scale = fitScale(width, height);
+    move(area.width / 2 - (left + width / 2) * camera.scale,
+      area.height / 2 - (top + height / 2) * camera.scale);
+  }
+
   function fit() {
-    camera.scale = Math.max(limits.min, Math.min(1.25,
-      (area.width - Math.min(100, area.width * .14)) / graph.width,
-      (area.height - Math.min(80, area.height * .19)) / graph.height));
-    move((area.width - graph.width * camera.scale) / 2, (area.height - graph.height * camera.scale) / 2);
+    frame(0, 0, graph.width, graph.height);
   }
 
   function inView(node) {
@@ -327,11 +336,15 @@
   }
 
   function overview() {
-    if (activeBranch) {
+    if (activeBranch || mobile.matches) {
       camera.scale = mobile.matches ? .82 : 1;
       reveal(graph.root, mobile.matches ? .71 : .77);
     } else {
-      fit();
+      const recent = graph.generations.slice(0, 4).flat();
+      const left = Math.min(...recent.map(node => node.x));
+      const top = Math.min(...recent.map(node => node.y));
+      const width = Math.max(...recent.map(node => node.x)) - left + card.width;
+      frame(left, top, width, graph.height - top);
       if (camera.scale < .49) {
         reveal(graph.root, .71);
       }

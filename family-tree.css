@@ -111,13 +111,14 @@
 .tree-viewport {
   position: absolute;
   inset: 0;
+  z-index: 0;
   overflow: hidden;
   overflow: clip;
   touch-action: none;
   user-select: none;
   cursor: grab;
 }
-.tree-viewport:focus-visible { outline-offset: -3px; z-index: 1; }
+.tree-viewport:focus-visible { outline-offset: -3px; }
 .tree-viewport.is-dragging, .tree-viewport.is-dragging button { cursor: grabbing; }
 .tree-world { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; will-change: transform; }
 .tree-edges { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
@@ -170,6 +171,7 @@
 }
 .tree-tools {
   position: absolute;
+  z-index: 1;
   right: max(14px, env(safe-area-inset-right));
   bottom: 14px;
   display: flex;
@@ -318,7 +320,6 @@
 @media (max-width: 470px) {
   .tree-footer .tree-key { gap: 9px; }
   .tree-key i { width: 10px; }
-  .tree-count { display: none; }
 }
 
 @media (max-width: 365px) {
