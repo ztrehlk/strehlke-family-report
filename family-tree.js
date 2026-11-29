@@ -17,7 +17,7 @@
   const fullscreen = app.querySelector('[data-action="full"]');
   const mobile = matchMedia('(max-width: 740px)');
   const svgNS = 'http://www.w3.org/2000/svg';
-  const card = { width: 218, height: 69, column: 285, row: 91 };
+  const card = { width: 124, height: 122, column: 146, row: 156 };
   const limits = { min: 0.16, max: 2.5 };
   const roles = ['father', 'mother'];
   const grades = {
@@ -33,6 +33,7 @@
   let people = new Map();
   const memberBranches = new Map();
   const childrenOf = new Map();
+  const parentRoles = new Map();
   const camera = { x: 0, y: 0, scale: 1 };
   let area = { width: 0, height: 0 };
   let paintFrame = 0;
@@ -51,10 +52,9 @@
   }
 
   function avatar(person, large = false) {
-    const item = el('span', 'tree-avatar');
+    const item = el('span', large ? 'tree-avatar' : 'tree-avatar av');
     const silhouette = svg('svg', { viewBox: '0 0 40 40', 'aria-hidden': 'true' });
-    silhouette.append(svg('circle', { cx: 20, cy: 14, r: 7, fill: 'currentColor' }),
-      svg('path', { d: 'M5 40v-3a15 15 0 0 1 30 0v3Z', fill: 'currentColor' }));
+    silhouette.append(svg('use', { href: parentRoles.get(person.id) === 'mother' ? '#av-f' : '#av-m' }));
     item.append(silhouette);
     if (person.portrait) {
       const img = el('img');
@@ -84,12 +84,14 @@
     people = new Map(data.people.map(person => [person.id, person]));
     memberBranches.clear();
     childrenOf.clear();
+    parentRoles.clear();
     for (const branch of data.branches) branchIndex(branch, branch.root);
     for (const person of data.people) {
-      for (const link of Object.values(person.parents || {})) {
+      for (const [role, link] of Object.entries(person.parents || {})) {
         const children = childrenOf.get(link.id) || [];
         children.push({ id: person.id, evidence: link.evidence, source: link.source });
         childrenOf.set(link.id, children);
+        parentRoles.set(link.id, role);
       }
     }
     const views = [{ id: '', label: 'All branches' }, ...data.branches];
@@ -103,50 +105,63 @@
     }));
   }
 
-  // Fit each pair of subtrees by comparing the occupied rows in their shared columns.
   function layout(branch) {
     const maxDepth = branch ? Infinity : 3;
+    const generations = [];
     function build(id, depth, child, role) {
       const person = people.get(id);
       const family = branch || memberBranches.get(id)?.[0];
-      const node = { person, depth, child, role, family, x: depth * card.column, y: 0, parents: [], offset: 0 };
-      const top = [0], bottom = [0];
+      const node = { person, depth, child, role, family, x: 0, y: 0, parents: [] };
+      (generations[depth] ??= []).push(node);
       if (depth < maxDepth) {
         for (const parentRole of roles) {
           const link = person.parents?.[parentRole];
           if (link) node.parents.push(build(link.id, depth + 1, node, parentRole));
         }
       }
-      if (node.parents.length === 2) {
-        const [upper, lower] = node.parents;
-        let distance = card.row;
-        for (let i = 0; i < Math.min(upper.bottom.length, lower.top.length); i++) {
-          distance = Math.max(distance, upper.bottom[i] - lower.top[i] + card.row);
-        }
-        upper.offset = -distance / 2;
-        lower.offset = distance / 2;
-      }
-      for (const parent of node.parents) {
-        parent.top.forEach((value, i) => { top[i + 1] = Math.min(top[i + 1] ?? Infinity, value + parent.offset); });
-        parent.bottom.forEach((value, i) => { bottom[i + 1] = Math.max(bottom[i + 1] ?? -Infinity, value + parent.offset); });
-      }
-      return Object.assign(node, { top, bottom });
+      return node;
     }
 
     const root = build(branch ? branch.root : data.root, 0);
-    const minY = Math.min(...root.top);
-    const nodes = [];
-    function position(node, base) {
-      node.y = base + node.offset;
-      nodes.push(node);
-      node.parents.forEach(parent => position(parent, node.y));
+    const groupSpacing = card.column + 14;
+    for (const generation of generations) {
+      // Center parents over their child. Pack overlapping families together within the row.
+      const groups = [];
+      for (const node of generation) {
+        if (!node.parents.length) continue;
+        const width = (node.parents.length - 1) * card.column;
+        const group = { start: node.x - width / 2, width, families: [node.parents] };
+        while (groups.length && groups.at(-1).start + groups.at(-1).width + groupSpacing > group.start) {
+          const previous = groups.pop();
+          const distance = previous.width + groupSpacing;
+          const leftCount = previous.families.length, rightCount = group.families.length;
+          group.start = (previous.start * leftCount + (group.start - distance) * rightCount) / (leftCount + rightCount);
+          group.width += distance;
+          group.families.unshift(...previous.families);
+        }
+        groups.push(group);
+      }
+      for (const group of groups) {
+        let x = group.start;
+        for (const family of group.families) {
+          family.forEach((parent, index) => { parent.x = x + index * card.column; });
+          x += (family.length - 1) * card.column + groupSpacing;
+        }
+      }
     }
-    position(root, -minY);
-    nodes.sort((a, b) => a.depth - b.depth || a.y - b.y);
+
+    const nodes = generations.flat();
+    const minX = Math.min(...nodes.map(node => node.x));
+    const maxX = Math.max(...nodes.map(node => node.x));
+    const depth = generations.length - 1;
+    for (const node of nodes) {
+      node.x -= minX;
+      node.y = (depth - node.depth) * card.row;
+    }
     return {
-      root, nodes,
-      width: nodes.at(-1).x + card.width,
-      height: Math.max(...root.bottom) - minY + card.height
+      root, nodes, generations,
+      width: maxX - minX + card.width,
+      height: depth * card.row + card.height
     };
   }
 
@@ -165,13 +180,26 @@
       const { person, x, y } = node;
       const color = node.family?.color;
       if (node.child) {
-        const start = node.child.x + card.width;
-        const fromY = node.child.y + card.height / 2;
-        const toY = y + card.height / 2;
-        const bend = start + (x - start) / 2;
+        const fromX = node.child.x + card.width / 2;
+        const fromY = node.child.y;
+        const toX = x + card.width / 2;
+        const toY = y + card.height;
+        const bend = (fromY + toY) / 2;
+        const siblings = node.child.parents;
+        const junction = (siblings[0].x + siblings.at(-1).x + card.width) / 2;
+        const stem = fromX === junction ? 'V' + bend :
+          'C' + fromX + ' ' + (fromY - 10) + ' ' + junction + ' ' + (bend + 8) + ' ' + junction + ' ' + bend;
+        const fromChild = 'M' + fromX + ' ' + fromY + stem;
+        if (siblings.length === 2 && node === siblings[0]) {
+          const shared = svg('path', { class: 'tree-edge', d: fromChild });
+          if (node.child.family) shared.style.setProperty('--branch', node.child.family.color);
+          node.child.stem = shared;
+          edges.append(shared);
+        }
+        const start = siblings.length === 2 ? 'M' + junction + ' ' + bend : fromChild;
         const path = svg('path', {
           class: 'tree-edge', 'data-parent': node.role,
-          d: 'M' + start + ' ' + fromY + 'H' + bend + 'V' + toY + 'H' + x
+          d: start + 'H' + toX + 'V' + toY
         });
         if (color) path.style.setProperty('--branch', color);
         node.edge = path;
@@ -180,25 +208,25 @@
         if (grade === 'probable' || grade === 'uncertain') {
           const marker = svg('path', {
             class: 'tree-uncertain',
-            d: 'M' + (x - 12) + ' ' + (toY - 5) + 'l5 5-5 5-5-5Z'
+            d: 'M' + toX + ' ' + (toY + 4) + 'l4 4-4 4-4-4Z'
           });
           if (color) marker.style.setProperty('--branch', color);
           edges.append(marker);
         }
       }
-      const button = el('button', person.private ? 'tree-node is-private' : 'tree-node');
+      const button = el('button', 'gc tree-node');
+      if (node === graph.root) button.classList.add('root');
+      if (person.private) button.classList.add('is-private');
+      else button.classList.add(parentRoles.get(person.id) === 'mother' ? 'f' : 'm');
       button.type = 'button';
       button.tabIndex = -1;
       button.dataset.person = person.id;
       button.setAttribute('aria-pressed', 'false');
       button.setAttribute('aria-controls', detail.id);
       button.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + card.width + 'px;height:' + card.height + 'px';
-      if (color) button.style.setProperty('--branch', color);
-      const copy = el('span');
-      copy.append(el('span', 'tree-node-name', person.name));
-      const sub = person.years || (person.private ? 'Private' : person.place);
-      if (sub) copy.append(el('span', 'tree-node-sub', sub));
-      button.append(avatar(person), copy);
+      button.append(avatar(person), el('span', 'nm', person.name));
+      const sub = person.years || (person.private ? 'Private' : '');
+      if (sub) button.append(el('span', 'dt', sub));
       button.addEventListener('click', event => {
         if (event.detail && performance.now() < ignoreClicksUntil) return;
         navigate(activeBranch, person.id, { node, focus: !event.detail, preserve: true });
@@ -231,6 +259,7 @@
     for (const node of graph.nodes) {
       node.button.setAttribute('aria-pressed', String(node.person.id === current?.person.id));
       node.edge?.classList.toggle('is-related', Boolean(current && (node === current || node.child === current)));
+      node.stem?.classList.toggle('is-related', Boolean(current && (node === current || node === current.child)));
     }
     if (current) setTabStop(current);
   }
@@ -290,23 +319,21 @@
       && y + card.height * camera.scale <= area.height - 12;
   }
 
-  function reveal(node, horizontal = .5) {
+  function reveal(node, vertical = .5) {
     const readable = mobile.matches ? .8 : .92;
     camera.scale = Math.max(readable, camera.scale);
-    move(area.width * horizontal - (node.x + card.width / 2) * camera.scale,
-      area.height / 2 - (node.y + card.height / 2) * camera.scale);
+    move(area.width / 2 - (node.x + card.width / 2) * camera.scale,
+      area.height * vertical - (node.y + card.height / 2) * camera.scale);
   }
 
   function overview() {
     if (activeBranch) {
       camera.scale = mobile.matches ? .82 : 1;
-      reveal(graph.root, mobile.matches ? .32 : .22);
+      reveal(graph.root, mobile.matches ? .71 : .77);
     } else {
       fit();
       if (camera.scale < .49) {
-        const anchor = findNode(data.branches[0].root) || graph.root;
-        reveal(anchor);
-        setTabStop(anchor);
+        reveal(graph.root, .71);
       }
     }
   }
@@ -659,10 +686,10 @@
     if (arrows.includes(key)) {
       const node = event.target === activeNode?.button ? activeNode : null;
       if (node) {
-        const column = graph.nodes.filter(item => item.depth === node.depth);
-        const index = column.indexOf(node);
-        const next = key === 'ArrowLeft' ? node.child : key === 'ArrowRight' ? node.parents[0]
-          : column[index + (key === 'ArrowUp' ? -1 : 1)];
+        const generation = graph.generations[node.depth];
+        const index = generation.indexOf(node);
+        const next = key === 'ArrowDown' ? node.child : key === 'ArrowUp' ? node.parents[0]
+          : generation[index + (key === 'ArrowLeft' ? -1 : 1)];
         next?.button.focus({ preventScroll: true });
       } else {
         const step = event.shiftKey ? 150 : 55;
