@@ -1,7 +1,13 @@
 {
   "people_in_database": 5700,
-  "eligible_records": 3309,
-  "geocoded_events": 5036,
-  "people_with_routes": 697,
-  "segments": 1041
+  "eligible_records": 3304,
+  "geocoded_events": 4896,
+  "people_with_routes": 682,
+  "segments": 997,
+  "categories": {
+    "atlantic": 35,
+    "america": 932,
+    "europe": 30,
+    "other": 0
+  }
 }
