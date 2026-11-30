@@ -20,6 +20,22 @@
   gap: 0 16px;
 }
 
+.ryan-map .map-panel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ryan-detail-number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid var(--claret);
+  color: var(--claret);
+  letter-spacing: 0;
+}
+
 .ryan-map .map-legend { margin-top: 10px; }
 .ryan-map .ryan-key-johnson {
   width: 22px;
