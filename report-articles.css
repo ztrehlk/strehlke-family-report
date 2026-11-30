@@ -83,6 +83,7 @@
   grid-row: var(--person-row);
   width: 106px;
 }
+.gloria-chart .card-years { display: block; font-weight: 600; }
 .gloria-chart .gc.inferred { border: 1px dashed #8a6a43; }
 .gloria-chart .gt-scroll:focus-visible { outline: 2px solid var(--map); outline-offset: 2px; }
 .gloria-chart .gt-lines .inferred { stroke-width: 2; stroke-dasharray: 3 3; }

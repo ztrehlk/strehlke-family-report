@@ -369,7 +369,7 @@
   function openFor(pc) {
     var kind = pc.classList.contains('new') ? 'new' : pc.classList.contains('fixed') ? 'fixed' : pc.classList.contains('open') ? 'open' : 'known';
     var g = pc.classList.contains('m') ? 'm' : pc.classList.contains('f') ? 'f' : '';
-    var name = text(pc, '.nm'), dates = text(pc, '.dt'), cf = text(pc, '.cf');
+    var name = text(pc, '.nm'), dates = pc.dataset.years ?? text(pc, '.dt'), cf = text(pc, '.cf');
     var pill = { 'new': 'New to the tree', fixed: 'Correction', open: 'Not yet found', known: 'Already in the tree' }[kind];
     var html = '';
     html += '<div class="sp-head">' + (pc.dataset.photo ? '<img class="sp-photo" src="' + pc.dataset.photo + '" alt="">' : '<svg class="sp-av2 ' + (g || 'm') + '" viewBox="0 0 40 40" aria-hidden="true"><use href="#av-' + (g === 'f' ? 'f' : 'm') + '"></use></svg>') + '<div>';
@@ -390,6 +390,8 @@
     html += '<dl class="sp-facts">';
     if (pc.dataset.rel) html += '<dt>To Alexander</dt><dd>' + esc(pc.dataset.rel) + '</dd>';
     if (pc.dataset.familyRel) html += '<dt>Relationship</dt><dd>' + esc(pc.dataset.familyRel) + '</dd>';
+    if (pc.dataset.birth) html += '<dt>Born</dt><dd>' + esc(pc.dataset.birth) + '</dd>';
+    if (pc.dataset.death) html += '<dt>Died</dt><dd>' + esc(pc.dataset.death) + '</dd>';
     if (pc.dataset.child) html += '<dt>' + (g === 'f' ? 'Mother of' : g === 'm' ? 'Father of' : 'Parent of') + '</dt><dd>' + esc(pc.dataset.child) + '</dd>';
     if (cf && kind !== 'open') html += '<dt>Certainty</dt><dd>' + esc(cf) + '</dd>';
     html += '</dl>';
@@ -403,6 +405,8 @@
     if (cf && CERT[cf]) what += ' ' + CERT[cf];
     if (cf && !CERT[cf] && kind === 'known') what += ' Note: ' + cf + '.';
     if (!pc.dataset.evidence) html += '<div class="sp-sec"><h4>What this means</h4><p>' + esc(what) + '</p></div>';
+
+    if (pc.dataset.life) html += '<div class="sp-sec"><h4>Life details</h4><p>' + esc(pc.dataset.life) + '</p></div>';
 
     var dId = pc.dataset.decision || DECISION_BY_NAME[name] || (kind === 'new' ? 'd9' : null);
     var dLi = dId ? document.getElementById(dId) : null;
