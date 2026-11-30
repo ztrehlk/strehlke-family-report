@@ -9,10 +9,12 @@ document.querySelectorAll('.gt[data-links]').forEach((chart) => {
   const levels = JSON.parse(chart.dataset.linkLevels || '[]');
   const identityLinks = readLinks(chart.dataset.identityLinks);
   const reportedLinks = readLinks(chart.dataset.reportedLinks);
+  const continuationLinks = readLinks(chart.dataset.continuationLinks);
   const partners = readLinks(chart.dataset.partnerLinks);
   const path = chart.querySelector('.gt-lines path');
   const identityPath = chart.querySelector('.gt-lines .inferred:not([data-reported-path])');
   const reportedPath = chart.querySelector('[data-reported-path]');
+  const continuationPath = chart.querySelector('.gt-lines .continuation');
   const scroller = chart.closest('[data-center-chart]');
   const hint = scroller?.previousElementSibling;
 
@@ -53,6 +55,7 @@ document.querySelectorAll('.gt[data-links]').forEach((chart) => {
     path.setAttribute('d', segments.join(' '));
     if (identityPath) identityPath.setAttribute('d', identityLinks.map(peerLine).join(' '));
     if (reportedPath) reportedPath.setAttribute('d', reportedLinks.map((link) => familyLine(link, 0.72)).join(' '));
+    if (continuationPath) continuationPath.setAttribute('d', continuationLinks.map((link) => familyLine(link)).join(' '));
     if (hint?.hasAttribute('data-scroll-hint')) hint.hidden = scroller.scrollWidth <= scroller.clientWidth;
   }
 

@@ -86,6 +86,8 @@
 .gloria-chart .gc.inferred { border: 1px dashed #8a6a43; }
 .gloria-chart .gt-scroll:focus-visible { outline: 2px solid var(--map); outline-offset: 2px; }
 .gloria-chart .gt-lines .inferred { stroke-width: 2; stroke-dasharray: 3 3; }
+.gloria-chart .gt-lines .continuation { stroke: var(--claret); stroke-width: 2; stroke-dasharray: 1 4; }
+.gloria-fit .swatch.continuation { height: 0; border: 0; border-top: 2px dotted var(--claret); border-radius: 0; }
 .gloria-chart .gt-scroll-hint { display: block; }
 .gloria-chart > h3 {
   margin: 0 0 8px;
