@@ -1,6 +1,8 @@
 const library = document.querySelector(".article-library");
 const categories = library.querySelector(".library-categories");
 const filters = [...categories.querySelectorAll("[data-filter]")];
+const all = categories.querySelector('[data-filter="all"]');
+const legacyFilters = new Set(["records", "migration", "family", "notes"]);
 const form = library.querySelector(".library-search");
 const search = form.querySelector("input");
 const heading = library.querySelector("#library-results-heading");
@@ -18,7 +20,9 @@ const articles = [...library.querySelectorAll(".article-card")].map((card) => ({
 }));
 
 function updateLibrary() {
-  const active = filters.find((link) => link.hash === location.hash) || filters[0];
+  const requested = location.hash.slice(1);
+  const filter = legacyFilters.has(requested) ? "general-research" : requested;
+  const active = filters.find((link) => link.dataset.filter === filter) || all;
   const category = active.dataset.filter;
   const terms = normalize(search.value).trim().split(/\s+/);
   const matches = new Map([["all", 0]]);
@@ -39,7 +43,7 @@ function updateLibrary() {
     if (link === active) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   }
-  heading.textContent = active.firstChild.textContent.trim();
+  heading.textContent = category === "all" ? "All articles" : active.firstChild.textContent.trim();
   count.textContent = `${visible} ${visible === 1 ? "article" : "articles"}`;
   empty.hidden = visible > 0;
 }
