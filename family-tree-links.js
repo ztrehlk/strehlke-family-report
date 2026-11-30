@@ -1,12 +1,20 @@
 document.querySelectorAll('.gt[data-links]').forEach((chart) => {
-  const links = JSON.parse(chart.dataset.links).map((ids) =>
-    ids.map((id) => chart.querySelector(`[data-person="${id}"]`)),
-  );
-  const identityLinks = JSON.parse(chart.dataset.identityLinks || '[]').map((ids) =>
-    ids.map((id) => chart.querySelector(`[data-person="${id}"]`)),
-  );
+  function readLinks(serialized) {
+    return JSON.parse(serialized || '[]').map((ids) =>
+      ids.map((id) => chart.querySelector(`[data-person="${id}"]`)),
+    );
+  }
+
+  const links = readLinks(chart.dataset.links);
+  const levels = JSON.parse(chart.dataset.linkLevels || '[]');
+  const identityLinks = readLinks(chart.dataset.identityLinks);
+  const reportedLinks = readLinks(chart.dataset.reportedLinks);
+  const partners = readLinks(chart.dataset.partnerLinks);
   const path = chart.querySelector('.gt-lines path');
-  const identityPath = chart.querySelector('.gt-lines .inferred');
+  const identityPath = chart.querySelector('.gt-lines .inferred:not([data-reported-path])');
+  const reportedPath = chart.querySelector('[data-reported-path]');
+  const scroller = chart.closest('[data-center-chart]');
+  const hint = scroller?.previousElementSibling;
 
   function draw() {
     const box = chart.getBoundingClientRect();
@@ -16,12 +24,12 @@ document.querySelectorAll('.gt[data-links]').forEach((chart) => {
       return { x: left + rect.width / 2, left, right: left + rect.width, top: rect.top - box.top, bottom: rect.bottom - box.top };
     }
 
-    const segments = links.map((link) => {
+    function familyLine(link, level) {
       const [first, second, ...children] = link.map(position);
       if (children.length) {
         const bottom = Math.max(first.bottom, second.bottom);
         const top = Math.min(...children.map((child) => child.top));
-        const branchPosition = identityLinks.length && children.length > 1 ? 0.72 : 0.5;
+        const branchPosition = level ?? (identityLinks.length && children.length > 1 ? 0.72 : 0.5);
         const y = bottom + (top - bottom) * branchPosition;
         const middle = (first.x + second.x) / 2;
         const parents = `M${first.x} ${first.bottom}V${y}H${second.x}V${second.bottom}`;
@@ -30,23 +38,28 @@ document.querySelectorAll('.gt[data-links]').forEach((chart) => {
         const drops = children.map((child) => `M${child.x} ${y}V${child.top}`);
         return [parents, `M${left} ${y}H${right}`, ...drops].join(' ');
       }
-      const y = (first.bottom + second.top) / 2;
+      const y = first.bottom + (second.top - first.bottom) * (level ?? 0.5);
       return `M${first.x} ${first.bottom}V${y}H${second.x}V${second.top}`;
-    });
-    path.setAttribute('d', segments.join(' '));
-    if (identityPath) {
-      identityPath.setAttribute('d', identityLinks.map(([first, second]) => {
-        const a = position(first);
-        const b = position(second);
-        const y = (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2;
-        return `M${a.right} ${y}H${b.left}`;
-      }).join(' '));
     }
+
+    function peerLine([first, second]) {
+      const a = position(first);
+      const b = position(second);
+      const y = (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2;
+      return `M${a.right} ${y}H${b.left}`;
+    }
+
+    const segments = links.map((link, index) => familyLine(link, levels[index])).concat(partners.map(peerLine));
+    path.setAttribute('d', segments.join(' '));
+    if (identityPath) identityPath.setAttribute('d', identityLinks.map(peerLine).join(' '));
+    if (reportedPath) reportedPath.setAttribute('d', reportedLinks.map((link) => familyLine(link, 0.72)).join(' '));
+    if (hint?.hasAttribute('data-scroll-hint')) hint.hidden = scroller.scrollWidth <= scroller.clientWidth;
   }
 
   draw();
-  const scroller = chart.closest('[data-center-chart]');
   if (scroller) scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
-  new ResizeObserver(draw).observe(chart);
+  const observer = new ResizeObserver(draw);
+  observer.observe(chart);
+  if (hint?.hasAttribute('data-scroll-hint')) observer.observe(scroller);
   document.fonts.ready.then(draw);
 });
