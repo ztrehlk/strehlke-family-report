@@ -14,6 +14,8 @@
 .biography sup.fn + sup.fn::before { content: ", "; color: var(--soft); }
 .biography sup.fn a { color: var(--navy); }
 .biography .fit { margin-bottom: 24px; }
+.biography .gloria-chart .gt-scroll-hint[hidden] { display: none; }
+.biography .prose:has(.gt-scroll) { min-width: 0; }
 
 .biography-portrait { margin: 0 0 18px; }
 .biography-portrait img {
