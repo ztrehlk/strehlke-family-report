@@ -37,7 +37,28 @@
 .biography .article-references li::marker { font-weight: 600; color: var(--navy); }
 .biography .article-references li:target { background: var(--pale); }
 
-.biography #images-of-louis { scroll-margin-top: 6rem; margin: 36px 0; }
+/* Keep the two source-hosted interpretations together, including on phones.
+   Show the illustrated portion of Sénécal’s page beside the complete Arbuckle print. */
+.biography #images-of-louis { scroll-margin-top: 6rem; margin: 0 0 1.6rem; }
+.biography .louis-pair {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1fr);
+  background: #faf8f4;
+  border: 1px solid var(--hair);
+}
+.biography .louis-pair a { display: block; position: relative; }
+.biography .louis-pair img { display: block; width: 100%; height: auto; }
+.biography .louis-desk { overflow: hidden; }
+.biography .louis-desk img {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.biography .louis-pair a:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; z-index: 1; }
+.biography #images-of-louis figcaption { margin-top: .55rem; }
+.biography #frontenac-return { margin-bottom: 1.5rem; }
 .biography .boulduc-drawings {
   display: grid;
   grid-template-columns: minmax(0, 1.54fr) minmax(0, 1fr);
