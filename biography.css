@@ -37,6 +37,19 @@
 .biography .article-references li::marker { font-weight: 600; color: var(--navy); }
 .biography .article-references li:target { background: var(--pale); }
 
+.biography #images-of-louis { scroll-margin-top: 6rem; margin: 36px 0; }
+.biography .boulduc-drawings {
+  display: grid;
+  grid-template-columns: minmax(0, 1.54fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.biography .boulduc-drawings figure { margin: 0; break-inside: avoid; }
+.biography .boulduc-drawings img { display: block; width: 100%; height: auto; }
+@media (max-width: 560px), (min-width: 701px) and (max-width: 895px) {
+  .biography .boulduc-drawings { grid-template-columns: minmax(0, 1fr); }
+  .biography .boulduc-drawings figure { max-width: 24rem; margin-inline: auto; }
+}
+
 .biography #lalande-testimony, .biography .court-excerpt { scroll-margin-top: 6rem; }
 .biography .court-excerpt img {
   display: block;
