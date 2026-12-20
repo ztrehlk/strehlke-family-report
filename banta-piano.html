@@ -13,11 +13,29 @@
   .banta-piano .bp-portrait{width:min(59vw,14rem);margin:.65rem auto 1rem;text-align:center}
 }
 .banta-piano .bp-listen{margin:1.5rem 0 1.75rem;padding:1rem;border:1px solid var(--hair);background:#f8f9fa;scroll-margin-top:6rem}
-.banta-piano .bp-listen img,.banta-piano .bp-listen audio{display:block;width:100%;max-width:100%;margin:0 auto .85rem}
-.banta-piano .bp-listen img{height:auto}
-.banta-piano .bp-track{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem .75rem;margin:.25rem 0 .45rem;font:600 .93rem/1.4 var(--ui);color:#1d3a66}
-.banta-piano .bp-track a{font-size:.85rem;font-weight:500}
-.banta-piano .bp-listen audio+.bp-track{border-top:1px solid var(--hair);padding-top:.8rem}
+.banta-piano .bp-listen img{display:block;width:100%;height:auto;margin:0 auto 1rem}
+.banta-piano #recordings,.banta-piano .bp-take{scroll-margin-top:6rem}
+.banta-piano #recordings h2{font:600 .92rem/1.35 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:#1d3a66}
+.banta-piano .bp-take{border-top:1px solid var(--hair);padding:1.25rem 0 1.1rem}
+.banta-piano .bp-title{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem}
+.banta-piano .bp-title h3{margin:0;font:500 1.28rem/1.22 var(--serif,Georgia,serif);color:var(--ink)}
+.banta-piano .bp-title span{font:500 .9rem/1.4 var(--ui);color:var(--soft);font-variant-numeric:tabular-nums}
+.banta-piano .bp-credit,.banta-piano .bp-take .bp-note,.banta-piano .bp-downloads,.banta-piano .bp-help{font:.92rem/1.44 var(--ui);color:var(--soft)}
+.banta-piano .bp-credit{margin:.3rem 0 0}
+.banta-piano .bp-take .bp-note{margin:.45rem 0 0}
+.banta-piano .bp-help{margin:.75rem 0 1rem}
+.banta-piano .bp-player{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin:.7rem 0 .4rem}
+.banta-piano .bp-switch{flex:1 1 14rem;display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.banta-piano .bp-switch button{appearance:none;border:1px solid #8497b1;border-radius:3px;background:#fff;color:#1d3a66;display:flex;gap:.48rem;align-items:center;justify-content:center;font:600 .95rem/1.2 var(--ui);min-height:44px;padding:.6rem .4rem;cursor:pointer}
+.banta-piano .bp-switch button::before{content:"";border:solid transparent;border-width:6px 0 6px 9px;border-left-color:currentColor}
+.banta-piano .bp-switch button:hover{background:#edf2f8;border-color:#1d3a66}
+.banta-piano .bp-switch button:focus-visible{outline:3px solid #3366cc;outline-offset:2px}
+.banta-piano .bp-switch button[aria-pressed=true]{background:#1d3a66;color:white;border-color:#1d3a66}
+.banta-piano .bp-switch .bp-playing::before{width:4px;height:12px;border:solid currentColor;border-width:0 3px}
+.banta-piano .bp-player audio{display:block;flex:1.6 1 18rem;min-width:0;width:100%;max-width:100%;margin:0}
+.banta-piano .bp-downloads{display:flex;align-items:baseline;gap:.2rem .8rem;flex-wrap:wrap;font-size:.855rem}
+.banta-piano .bp-listen figcaption{margin-top:.8rem}
+.banta-piano .bp-more{display:block;margin:.6rem 0 0;font:600 .95rem/1.45 var(--ui)}
 .banta-piano .bp-listen figcaption,.banta-piano .bp-atlas figcaption,.banta-piano .bp-program figcaption{font:.89rem/1.48 var(--ui);color:#54595d}
 .banta-piano .bp-program{margin:0 0 1.8rem}
 .banta-piano .bp-program img{display:block;width:100%;max-width:18rem;height:auto;margin:0 0 .65rem}
@@ -65,19 +83,17 @@
 <p>In May that year Edison had put Banta’s own name alongside <i>Violets</i>, a piano arrangement of a song. The record made the company’s list of the five best sellers among that month’s twelve new titles. In Prairie City, Illinois, Ackerman &amp; Co. sold phonographs alongside jewellery. On 14 July the firm wrote to Edison asking for a piano solo every month.<span class="note-group"><sup class="fn"><a href="#n8" aria-label="Note 8">8</a></sup><sup class="fn"><a href="#n9" aria-label="Note 9">9</a></sup><sup class="fn"><a href="#n10" aria-label="Note 10">10</a></sup></span></p>
 <figure class="bp-listen" id="violets">
   <img src="photos/stories/banta-piano/may-list.jpg" width="1334" height="261" alt="Between My Little Pansy and Life’s Dream Is O’er, the list reads 8394, Violets (Transcription), Piano solo, Frank P. Banta.">
-  <div class="bp-track">Original transfer <a href="photos/stories/banta-piano/violets.mp3" download="Frank P. Banta - Violets (1903, original transfer).mp3" aria-label="Download the original cylinder transfer of Violets as an MP3">Download MP3</a></div>
-  <audio controls preload="metadata" aria-label="Violets by Frank P. Banta, original 1903 cylinder transfer" src="photos/stories/banta-piano/violets.mp3"></audio>
-  <div class="bp-track">Cleaned recording <a href="photos/stories/banta-piano/violets-cleaned.mp3" download="Frank P. Banta - Violets (1903, cleaned).mp3" aria-label="Download the cleaned recording of Violets as an MP3">Download MP3</a></div>
-  <audio controls preload="metadata" aria-label="Violets by Frank P. Banta, cleaned recording" src="photos/stories/banta-piano/violets-cleaned.mp3"></audio>
-  <figcaption><strong><a href="https://www.library.ucsb.edu/OBJID/Cylinder6475">Frank P. Banta plays <i>Violets</i></a></strong> on Edison 8394. The cleaned recording reduces hiss and crackle while preserving the spoken introduction and Banta’s timing. Listen for the high notes at the end of the rising run around 0:19. University of California, Santa Barbara Library, cylinder 6475, public domain. Above, the advance list for May 1903, public domain.<span class="note-group"><sup class="fn"><a href="#n9" aria-label="Note 9">9</a></sup><sup class="fn"><a href="#n11" aria-label="Note 11">11</a></sup></span></figcaption>
+  <div class="bp-compare" data-title="Violets">
+    <div class="bp-player">
+      <audio controls preload="metadata" aria-label="Violets, cleaned" src="photos/stories/banta-piano/violets-cleaned.mp3"></audio>
+    </div>
+    <div class="bp-downloads">Download MP3
+      <a href="photos/stories/banta-piano/violets.mp3" download="Violets (original).mp3" aria-label="Download Violets, original MP3">Original</a>
+      <a href="photos/stories/banta-piano/violets-cleaned.mp3" download="Violets (cleaned).mp3" aria-label="Download Violets, cleaned MP3">Cleaned</a>
+    </div>
+  </div>
+  <figcaption><strong><a href="https://www.library.ucsb.edu/OBJID/Cylinder6475">Frank P. Banta plays <i>Violets</i></a></strong> on Edison 8394. The cleaned recording reduces hiss and crackle while preserving the spoken introduction and Banta’s timing. Listen for the high notes at the end of the rising run around 0:19. University of California, Santa Barbara Library, cylinder 6475, public domain. Above, the advance list for May 1903, public domain.<span class="note-group"><sup class="fn"><a href="#n9" aria-label="Note 9">9</a></sup><sup class="fn"><a href="#n11" aria-label="Note 11">11</a></sup></span><a class="bp-more" href="#recordings">Listen to seven more Edison cylinders</a></figcaption>
 </figure>
-<script>
-  document.getElementById('violets').addEventListener('play', function (event) {
-    for (const track of this.querySelectorAll('audio')) {
-      if (track !== event.target) track.pause();
-    }
-  }, true);
-</script>
 <p>In July 1905 Edison told dealers it was replacing a batch of worn or substandard cylinder moulds. Albert Benzler had played <i>Violets</i> afresh. The order number stayed the same. After 15 July a customer asking for 8394 would get Benzler. On the copy preserved at Santa Barbara, the announcer gives the pianist’s name just before the music starts.<span class="note-group"><sup class="fn"><a href="#n8" aria-label="Note 8">8</a></sup><sup class="fn"><a href="#n11" aria-label="Note 11">11</a></sup><sup class="fn"><a href="#n12" aria-label="Note 12">12</a></sup></span></p>
 <figure class="article-figure" id="edison-artists">
   <div class="bp-plate">
@@ -182,6 +198,170 @@
     </figure>
   </div>
 </section>
+<section id="recordings" aria-labelledby="bp-recordings-title">
+<h2 id="bp-recordings-title">Seven more Edison cylinders</h2>
+<p>On <a href="#violets"><i>Violets</i></a> the announcer names the pianist. On <i>A Handful of Earth from Mother’s Grave</i> he names only the singer. The University of California, Santa Barbara Library lists Frank P. Banta on all seven records below. The evidence for his part varies from one cylinder to the next.<sup class="fn"><a href="#n25" aria-label="Note 25">25</a></sup></p>
+<p class="bp-help">Switch between Original and Cleaned as you listen. Both versions keep your place.</p>
+<div class="bp-take" id="arbucklenian-polka">
+  <div class="bp-title"><h3>Arbucklenian Polka</h3><span>2:04</span></div>
+  <div class="bp-credit">Bohumir Kryl, cornet · <a href="https://www.library.ucsb.edu/OBJID/Cylinder8988" aria-label="Edison 8327, UCSB cylinder 8988">Edison 8327</a></div>
+  <p class="bp-note">Listen for the quick repeated notes on the cornet about twelve seconds in.</p>
+  <div class="bp-compare" data-title="Arbucklenian Polka">
+    <div class="bp-player">
+      <audio controls preload="none" aria-label="Arbucklenian Polka, cleaned" src="photos/stories/banta-piano/arbucklenian-polka-cleaned.mp3"></audio>
+    </div>
+    <div class="bp-downloads">Download MP3
+      <a href="photos/stories/banta-piano/arbucklenian-polka.mp3" download="Arbucklenian Polka (original).mp3" aria-label="Download Arbucklenian Polka, original MP3">Original</a>
+      <a href="photos/stories/banta-piano/arbucklenian-polka-cleaned.mp3" download="Arbucklenian Polka (cleaned).mp3" aria-label="Download Arbucklenian Polka, cleaned MP3">Cleaned</a>
+    </div>
+  </div>
+</div>
+<div class="bp-take" id="fairhill-wheelman">
+  <div class="bp-title"><h3>Fairhill Wheelman March and Two Step</h3><span>2:21</span></div>
+  <div class="bp-credit">Samuel Siegel, mandolin · <a href="https://www.library.ucsb.edu/OBJID/Cylinder13870" aria-label="Edison 7234, UCSB cylinder 13870">Edison 7234</a></div>
+  <div class="bp-compare" data-title="Fairhill Wheelman March and Two Step">
+    <div class="bp-player">
+      <audio controls preload="none" aria-label="Fairhill Wheelman March and Two Step, cleaned" src="photos/stories/banta-piano/fairhill-wheelman-cleaned.mp3"></audio>
+    </div>
+    <div class="bp-downloads">Download MP3
+      <a href="photos/stories/banta-piano/fairhill-wheelman.mp3" download="Fairhill Wheelman March and Two Step (original).mp3" aria-label="Download Fairhill Wheelman March and Two Step, original MP3">Original</a>
+      <a href="photos/stories/banta-piano/fairhill-wheelman-cleaned.mp3" download="Fairhill Wheelman March and Two Step (cleaned).mp3" aria-label="Download Fairhill Wheelman March and Two Step, cleaned MP3">Cleaned</a>
+    </div>
+  </div>
+</div>
+<div class="bp-take" id="holy-city">
+  <div class="bp-title"><h3>The Holy City</h3><span>3:05</span></div>
+  <div class="bp-credit">Harry MacDonough, tenor · <a href="https://www.library.ucsb.edu/OBJID/Cylinder20729" aria-label="Edison 2018, UCSB cylinder 20729">Edison 2018</a></div>
+  <div class="bp-compare" data-title="The Holy City">
+    <div class="bp-player">
+      <audio controls preload="none" aria-label="The Holy City, cleaned" src="photos/stories/banta-piano/holy-city-cleaned.mp3"></audio>
+    </div>
+    <div class="bp-downloads">Download MP3
+      <a href="photos/stories/banta-piano/holy-city.mp3" download="The Holy City (original).mp3" aria-label="Download The Holy City, original MP3">Original</a>
+      <a href="photos/stories/banta-piano/holy-city-cleaned.mp3" download="The Holy City (cleaned).mp3" aria-label="Download The Holy City, cleaned MP3">Cleaned</a>
+    </div>
+  </div>
+</div>
+<div class="bp-take" id="handful-of-earth">
+  <div class="bp-title"><h3>A Handful of Earth from Mother’s Grave</h3><span>2:01</span></div>
+  <div class="bp-credit">W. H. Thompson, voice · <a href="https://www.library.ucsb.edu/OBJID/Cylinder19405" aria-label="Edison 8531, UCSB cylinder 19405">Edison 8531</a></div>
+  <p class="bp-note">The announcer names Thompson. The library also lists Banta, without specifying his part.</p>
+  <div class="bp-compare" data-title="A Handful of Earth from Mother’s Grave">
+    <div class="bp-player">
+      <audio controls preload="none" aria-label="A Handful of Earth from Mother’s Grave, cleaned" src="photos/stories/banta-piano/handful-of-earth-cleaned.mp3"></audio>
+    </div>
+    <div class="bp-downloads">Download MP3
+      <a href="photos/stories/banta-piano/handful-of-earth.mp3" download="A Handful of Earth from Mother’s Grave (original).mp3" aria-label="Download A Handful of Earth from Mother’s Grave, original MP3">Original</a>
+      <a href="photos/stories/banta-piano/handful-of-earth-cleaned.mp3" download="A Handful of Earth from Mother’s Grave (cleaned).mp3" aria-label="Download A Handful of Earth from Mother’s Grave, cleaned MP3">Cleaned</a>
+    </div>
+  </div>
+</div>
+<div class="bp-take" id="tell-me-pretty-maiden">
+  <div class="bp-title"><h3>Tell Me, Pretty Maiden</h3><span>2:07</span></div>
+  <div class="bp-credit">Edison Sextette, from <i>Florodora</i> · <a href="https://www.library.ucsb.edu/OBJID/Cylinder4378" aria-label="Edison 8260, UCSB cylinder 4378">Edison 8260</a></div>
+  <div class="bp-compare" data-title="Tell Me, Pretty Maiden">
+    <div class="bp-player">
+      <audio controls preload="none" aria-label="Tell Me, Pretty Maiden, cleaned" src="photos/stories/banta-piano/tell-me-pretty-maiden-cleaned.mp3"></audio>
+    </div>
+    <div class="bp-downloads">Download MP3
+      <a href="photos/stories/banta-piano/tell-me-pretty-maiden.mp3" download="Tell Me, Pretty Maiden (original).mp3" aria-label="Download Tell Me, Pretty Maiden, original MP3">Original</a>
+      <a href="photos/stories/banta-piano/tell-me-pretty-maiden-cleaned.mp3" download="Tell Me, Pretty Maiden (cleaned).mp3" aria-label="Download Tell Me, Pretty Maiden, cleaned MP3">Cleaned</a>
+    </div>
+  </div>
+</div>
+<div class="bp-take" id="ben-bolt">
+  <div class="bp-title"><h3>Ben Bolt</h3><span>2:08</span></div>
+  <div class="bp-credit">Frank C. Stanley, baritone · <a href="https://www.library.ucsb.edu/OBJID/Cylinder6791" aria-label="Edison 5013, UCSB cylinder 6791">Edison 5013</a></div>
+  <p class="bp-note">The library credits Banta on piano. Allan Sutton lists an orchestra for the Gold Moulded issue heard here, so Banta’s part is uncertain.</p>
+  <div class="bp-compare" data-title="Ben Bolt">
+    <div class="bp-player">
+      <audio controls preload="none" aria-label="Ben Bolt, cleaned" src="photos/stories/banta-piano/ben-bolt-cleaned.mp3"></audio>
+    </div>
+    <div class="bp-downloads">Download MP3
+      <a href="photos/stories/banta-piano/ben-bolt.mp3" download="Ben Bolt (original).mp3" aria-label="Download Ben Bolt, original MP3">Original</a>
+      <a href="photos/stories/banta-piano/ben-bolt-cleaned.mp3" download="Ben Bolt (cleaned).mp3" aria-label="Download Ben Bolt, cleaned MP3">Cleaned</a>
+    </div>
+  </div>
+</div>
+<div class="bp-take" id="my-sambo">
+  <div class="bp-title"><h3>My Sambo</h3><span>2:09</span></div>
+  <div class="bp-credit">Arthur Collins, baritone · <a href="https://www.library.ucsb.edu/OBJID/Cylinder6792" aria-label="Edison 8123, UCSB cylinder 6792">Edison 8123</a></div>
+  <p class="bp-note">This song contains racist language and stereotypes.</p>
+  <div class="bp-compare" data-title="My Sambo">
+    <div class="bp-player">
+      <audio controls preload="none" aria-label="My Sambo, cleaned" src="photos/stories/banta-piano/my-sambo-cleaned.mp3"></audio>
+    </div>
+    <div class="bp-downloads">Download MP3
+      <a href="photos/stories/banta-piano/my-sambo.mp3" download="My Sambo (original).mp3" aria-label="Download My Sambo, original MP3">Original</a>
+      <a href="photos/stories/banta-piano/my-sambo-cleaned.mp3" download="My Sambo (cleaned).mp3" aria-label="Download My Sambo, cleaned MP3">Cleaned</a>
+    </div>
+  </div>
+</div>
+</section>
+<script>
+(() => {
+  const article = document.querySelector('.banta-piano');
+  const players = article.querySelectorAll('.bp-compare audio');
+  // Defer media requests until the listener approaches the players.
+  const nearby = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.preload = 'metadata';
+      nearby.unobserve(entry.target);
+    }
+  }, {rootMargin: '250px'});
+  for (const box of article.querySelectorAll('.bp-compare')) {
+    const audio = box.querySelector('audio');
+    if (nearby && audio.preload === 'none') nearby.observe(audio);
+    const links = [...box.querySelectorAll('a[download]')];
+    const group = document.createElement('div');
+    group.className = 'bp-switch';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', box.dataset.title);
+    let selected = 1;
+    const buttons = links.map((link, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = link.textContent;
+      button.addEventListener('click', () => {
+        if (index === selected && !audio.paused) {
+          audio.pause();
+          return;
+        }
+        if (index !== selected) {
+          // Both versions share a timeline. Account for the MP3 encoder delay.
+          const time = audio.ended ? 0 : audio.currentTime;
+          const offset = (index - selected) * 1105 / 44100;
+          audio.pause();
+          selected = index;
+          audio.src = link.href;
+          audio.setAttribute('aria-label', box.dataset.title + ', ' + link.textContent);
+          if (time > 0) audio.currentTime = Math.max(0, time + offset);
+        }
+        audio.play().catch(update);
+        update();
+      });
+      group.append(button);
+      return button;
+    });
+    function update() {
+      buttons.forEach((button, i) => {
+        const playing = i === selected && !audio.paused;
+        button.classList.toggle('bp-playing', playing);
+        button.setAttribute('aria-pressed', String(i === selected));
+        button.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + button.textContent + ' — ' + box.dataset.title);
+      });
+    }
+    audio.addEventListener('play', () => {
+      if (!audio.paused) for (const other of players) if (other !== audio) other.pause();
+      update();
+    });
+    audio.addEventListener('pause', update);
+    audio.addEventListener('ended', update);
+    audio.before(group);
+    update();
+  }
+})();
+</script>
 </article>
 <aside class="evidence">
   <p class="eyebrow">The Savannah concert</p>
@@ -189,7 +369,7 @@
     <figcaption>Finney’s programme as printed in the <i>Edison Phonograph Monthly</i>, February 1904, p. 7. Public domain.<sup class="fn"><a href="#n1" aria-label="Note 1">1</a></sup></figcaption>
   </figure>
   <p class="eyebrow">Listen</p>
-  <p><a href="#violets">Frank P. Banta, <i>Violets</i></a><br><a href="https://archive.org/details/HenryBurrBillyMurraywithCarlMathieuFrankBanta">Frank Edgar Banta with Henry Burr and Billy Murray</a><sup class="fn"><a href="#n15" aria-label="Note 15">15</a></sup></p>
+  <p><a href="#violets">Frank P. Banta, <i>Violets</i></a><br><a href="#recordings">Seven more Edison cylinders</a><br><a href="https://archive.org/details/HenryBurrBillyMurraywithCarlMathieuFrankBanta">Frank Edgar Banta with Henry Burr and Billy Murray</a><sup class="fn"><a href="#n15" aria-label="Note 15">15</a></sup></p>
   <p class="eyebrow">The Banta family</p>
   <p><a href="#kinship">The two branches</a><br><a href="henry-banta.html">The Indiana sheriff</a><br><a href="john-banta-mother.html">Who was John Banta’s mother?</a></p>
 </aside>
@@ -221,6 +401,7 @@
     <li id="n22">Ruth A. Hoggatt, <a href="https://web.archive.org/web/20120830071804/http://myindianahome.net:80/gen/switz/records/wills/will1.html">Switzerland County, Indiana, will abstracts</a> (2000), Henry Banta, 5 August 1837, proved 11 November. The abstract names Martha Voyles twice. For the testator’s probable parents see <a href="henry-banta.html#n1">the comparison of three Henry Bantas</a>.</li>
     <li id="n23">Judy McKinney, <a href="https://web.archive.org/web/20011202003726/http://members.aol.com/judymckinn/vilesbook.html"><i>The Descendants of William Viles</i></a>, announcement archived in 2001. See <a href="henry-banta.html#n11">the twin brothers’ inscriptions and two Missouri households</a>, Martha Stewart’s <a href="https://www.sos.mo.gov/images/archives/deathcerts/1933/1933_00026499.PDF">1933 death certificate</a> and the <a href="https://archive.org/details/12thcensusofpopu847unit/page/n835/mode/1up">1900 Salt Creek census</a>, ED 45, sheet 3A, lines 19–26.</li>
     <li id="n24"><a href="henry-banta.html#n12">Genevieve Callely’s obituary and family records</a>, <a href="biography-genevieve-smith.html">Mary Genevieve Elizabeth Smith</a>, the family tree’s entries for Sula and Genevieve and U.S. Bureau of the Census, <a href="https://1950census.archives.gov/search/?state=WY&amp;county=Carbon&amp;ed=4-10&amp;scheduleId=6561522">1950, Rawlins, Wyoming</a>, ED 4-10, sheet 16, lines 17–22, Genevieve and Sally Ann Callely.</li>
+    <li id="n25">University of California, Santa Barbara Library, Cylinder Audio Archive, cylinders <a href="https://www.library.ucsb.edu/OBJID/Cylinder8988">8988</a>, <a href="https://www.library.ucsb.edu/OBJID/Cylinder13870">13870</a>, <a href="https://www.library.ucsb.edu/OBJID/Cylinder20729">20729</a>, <a href="https://www.library.ucsb.edu/OBJID/Cylinder19405">19405</a>, <a href="https://www.library.ucsb.edu/OBJID/Cylinder4378">4378</a>, <a href="https://www.library.ucsb.edu/OBJID/Cylinder6791">6791</a>, <a href="https://www.library.ucsb.edu/OBJID/Cylinder6792">6792</a>, in listening order. These early recordings are in the public domain in the United States. The original files and the listening copies made from them appear under the library’s <a href="https://cylinders.library.ucsb.edu/licensing.php">reuse terms</a>. Compare Allan Sutton, <i>Edison Two-Minute and Concert Cylinders</i>, <a href="https://adp-assets.library.ucsb.edu/edison_2m-cyls.pdf#page=215">p. 215, no. 8327</a>, which names Banta at the piano, and <a href="https://adp-assets.library.ucsb.edu/edison_2m-cyls.pdf#page=115">p. 115, no. 5013</a>, which distinguishes the piano and orchestral versions of <i>Ben Bolt</i>.</li>
   </ol>
 </section>
 </main>
