@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 232" role="img">
+<title>The school, the Johnson barn and the house, Logie Trail Road, 1934</title>
+<desc>The school at left is about 270 feet from the house at right. A barn is between them. North is toward the upper right.</desc>
+<style>text{font:17px 'IBM Plex Sans Condensed','Arial Narrow',Arial,sans-serif;fill:#202122}.label{font-size:20px;font-weight:700}.lot{font-weight:bold;font-size:15px;letter-spacing:1.4px;fill:#84602a}.dim{font-size:16px;fill:#54595d}.road{font-family:Georgia,serif;font-style:italic;font-size:19px;fill:#314768}</style>
+<rect x=".5" y=".5" width="459" height="231" fill="#fff" stroke="#c8ccd1"/>
+<path d="M1 50H459V99H1Z" fill="#eef3f8"/><path d="M1 50H459M1 99H459" fill="none" stroke="#a6b8c9" stroke-width="1.4"/>
+<text x="230" y="81" class="road" text-anchor="middle">Logie Trail Road</text>
+<path d="M380 36l51-20-9 8 1-5-4-2 12-1" fill="#1d3a66" stroke="#1d3a66" stroke-width="1.8"/><text x="437" y="20" class="dim">N</text>
+<path d="M24 17v6h82v-6M65 18v5" fill="none" stroke="#54595d" stroke-width="1.5"/><text class="dim" x="24" y="42">0</text><text class="dim" x="106" y="42" text-anchor="middle">100 ft</text>
+<g fill="#a26c25" stroke="#774e16" stroke-width="1"><rect x="213" y="99.5" width="21" height="44" transform="rotate(-5 223.5 121.5)"/><rect x="315" y="122" width="19" height="34" transform="rotate(-5 324.5 139)"/></g>
+<rect x="93" y="119" width="22" height="34" transform="rotate(-5 104 136)" fill="#1d3a66"/>
+<g text-anchor="middle"><text x="104" y="180" class="label">Schoolhouse</text><text x="224" y="180" class="label">Barn</text><text x="325" y="180" class="label">House</text></g>
+<path d="M44 193h119" stroke="#1d3a66"/><path d="M192 193h161" stroke="#a26c25"/>
+<text x="104" y="216" class="lot" text-anchor="middle" style="fill:#1d3a66">LOT 11</text><text x="273" y="216" class="lot" text-anchor="middle">JOHNSON LOT 6</text>
+</svg>
