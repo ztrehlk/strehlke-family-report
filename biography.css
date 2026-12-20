@@ -37,6 +37,41 @@
 .biography .article-references li::marker { font-weight: 600; color: var(--navy); }
 .biography .article-references li:target { background: var(--pale); }
 
+.biography #lalande-testimony, .biography .court-excerpt { scroll-margin-top: 6rem; }
+.biography .court-excerpt img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.biography .court-excerpt details { margin-top: 10px; border-block: 1px solid var(--hair); }
+.biography .court-excerpt summary {
+  color: var(--navy);
+  padding: 12px 0;
+  cursor: pointer;
+  font: 600 1rem/1.4 var(--ui);
+}
+.biography .court-excerpt summary:focus-visible { outline: 2px solid var(--navy); }
+.biography .court-excerpt .reading-note { font: .9rem/1.45 var(--ui); color: var(--soft); margin-bottom: 12px; }
+.biography .court-excerpt dl { margin: 0; font-size: .96em; line-height: 1.45; }
+.biography .court-excerpt dl > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hair);
+}
+.biography .court-excerpt dt { font-style: italic; color: var(--soft); }
+.biography .court-excerpt dd { margin: 0; }
+@media (max-width: 620px) {
+  .biography .court-excerpt dl > div { grid-template-columns: 1fr; gap: 4px; }
+}
+@media print {
+  .biography .court-excerpt details::details-content { content-visibility: visible; }
+  .biography .court-excerpt dl > div { break-inside: avoid; }
+}
+
 .sheet {
   --font-ui: var(--ui);
   --font-display: var(--display);
