@@ -5,6 +5,7 @@
 .banta-piano .bp-listen img{height:auto}
 .banta-piano .bp-track{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem .75rem;margin:.25rem 0 .45rem;font:600 .93rem/1.4 var(--ui);color:#1d3a66}
 .banta-piano .bp-track a{font-size:.85rem;font-weight:500}
+.banta-piano .bp-listen audio+.bp-track{border-top:1px solid var(--hair);padding-top:.8rem}
 .banta-piano .bp-listen figcaption,.banta-piano .bp-atlas figcaption,.banta-piano .bp-program figcaption{font:.89rem/1.48 var(--ui);color:#54595d}
 .banta-piano .bp-program{margin:0 0 1.8rem}
 .banta-piano .bp-program img{display:block;width:100%;max-width:18rem;height:auto;margin:0 0 .65rem}
@@ -48,10 +49,21 @@
 <p>In May that year Edison had put Banta’s own name alongside <i>Violets</i>, a piano arrangement of a song. The record made the company’s list of the five best sellers among that month’s twelve new titles. In Prairie City, Illinois, Ackerman &amp; Co. sold phonographs alongside jewellery. On 14 July the firm wrote to Edison asking for a piano solo every month.<span class="note-group"><sup class="fn"><a href="#n8" aria-label="Note 8">8</a></sup><sup class="fn"><a href="#n9" aria-label="Note 9">9</a></sup><sup class="fn"><a href="#n10" aria-label="Note 10">10</a></sup></span></p>
 <figure class="bp-listen" id="violets">
   <img src="photos/stories/banta-piano/may-list.jpg" width="1334" height="261" alt="Between My Little Pansy and Life’s Dream Is O’er, the list reads 8394, Violets (Transcription), Piano solo, Frank P. Banta.">
-  <div class="bp-track">Restored recording <a href="photos/stories/banta-piano/violets-restored.mp3" download="Frank P. Banta - Violets (1903, restored).mp3" aria-label="Download the restored recording of Violets as an MP3">Download MP3</a></div>
-  <audio controls preload="metadata" aria-label="Violets by Frank P. Banta, restored 1903 recording" src="photos/stories/banta-piano/violets-restored.mp3"></audio>
-  <figcaption><strong><a href="https://www.library.ucsb.edu/OBJID/Cylinder6475">Frank P. Banta plays <i>Violets</i></a></strong> on Edison 8394. We reduced hiss, crackle and recurring thumps on the <a href="photos/stories/banta-piano/violets.mp3">original cylinder transfer</a>, preserving the spoken introduction and the timing of the performance. University of California, Santa Barbara Library, cylinder 6475, public domain. Above, the advance list for May 1903, public domain.<span class="note-group"><sup class="fn"><a href="#n9" aria-label="Note 9">9</a></sup><sup class="fn"><a href="#n11" aria-label="Note 11">11</a></sup></span></figcaption>
+  <div class="bp-track">Original transfer <a href="photos/stories/banta-piano/violets.mp3" download="Frank P. Banta - Violets (1903, original transfer).mp3" aria-label="Download the original cylinder transfer of Violets as an MP3">Download MP3</a></div>
+  <audio controls preload="metadata" aria-label="Violets by Frank P. Banta, original 1903 cylinder transfer" src="photos/stories/banta-piano/violets.mp3"></audio>
+  <div class="bp-track">First cleanup <a href="photos/stories/banta-piano/violets-cleaned.mp3" download="Frank P. Banta - Violets (1903, cleaned).mp3" aria-label="Download the first cleanup of Violets as an MP3">Download MP3</a></div>
+  <audio controls preload="metadata" aria-label="Violets by Frank P. Banta, first cleanup" src="photos/stories/banta-piano/violets-cleaned.mp3"></audio>
+  <div class="bp-track">Latest restoration <a href="photos/stories/banta-piano/violets-restored.mp3" download="Frank P. Banta - Violets (1903, restored).mp3" aria-label="Download the latest restoration of Violets as an MP3">Download MP3</a></div>
+  <audio controls preload="metadata" aria-label="Violets by Frank P. Banta, latest restoration" src="photos/stories/banta-piano/violets-restored.mp3"></audio>
+  <figcaption><strong><a href="https://www.library.ucsb.edu/OBJID/Cylinder6475">Frank P. Banta plays <i>Violets</i></a></strong> on Edison 8394. All three versions preserve the spoken introduction and Banta’s timing. The first cleanup reduces hiss and crackle. Listen around 1:30 to hear how the latest restoration also quiets the rhythmic thumps. University of California, Santa Barbara Library, cylinder 6475, public domain. Above, the advance list for May 1903, public domain.<span class="note-group"><sup class="fn"><a href="#n9" aria-label="Note 9">9</a></sup><sup class="fn"><a href="#n11" aria-label="Note 11">11</a></sup></span></figcaption>
 </figure>
+<script>
+  document.getElementById('violets').addEventListener('play', function (event) {
+    for (const track of this.querySelectorAll('audio')) {
+      if (track !== event.target) track.pause();
+    }
+  }, true);
+</script>
 <p>In July 1905 Edison told dealers it was replacing a batch of worn or substandard cylinder moulds. Albert Benzler had played <i>Violets</i> afresh. The order number stayed the same. After 15 July a customer asking for 8394 would get Benzler. On the copy preserved at Santa Barbara, the announcer gives the pianist’s name just before the music starts.<span class="note-group"><sup class="fn"><a href="#n8" aria-label="Note 8">8</a></sup><sup class="fn"><a href="#n11" aria-label="Note 11">11</a></sup><sup class="fn"><a href="#n12" aria-label="Note 12">12</a></sup></span></p>
 <figure class="article-figure" id="edison-artists">
   <div class="bp-plate">
