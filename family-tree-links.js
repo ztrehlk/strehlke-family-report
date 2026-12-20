@@ -26,7 +26,7 @@ document.querySelectorAll('.gt[data-links]').forEach((chart) => {
       return { x: left + rect.width / 2, left, right: left + rect.width, top: rect.top - box.top, bottom: rect.bottom - box.top };
     }
 
-    function familyLine(link, level) {
+    function familyLine(link, level, separateEntry = false) {
       const [first, second, ...children] = link.map(position);
       if (children.length) {
         const bottom = Math.max(first.bottom, second.bottom);
@@ -41,7 +41,9 @@ document.querySelectorAll('.gt[data-links]').forEach((chart) => {
         return [parents, `M${left} ${y}H${right}`, ...drops].join(' ');
       }
       const y = first.bottom + (second.top - first.bottom) * (level ?? 0.5);
-      return `M${first.x} ${first.bottom}V${y}H${second.x}V${second.top}`;
+      // Keep a possible second parent’s line clear of a documented parent’s line.
+      const offset = separateEntry ? Math.sign(first.x - second.x) * (second.right - second.left) / 4 : 0;
+      return `M${first.x} ${first.bottom}V${y}H${second.x + offset}V${second.top}`;
     }
 
     function peerLine([first, second]) {
@@ -54,7 +56,11 @@ document.querySelectorAll('.gt[data-links]').forEach((chart) => {
     const segments = links.map((link, index) => familyLine(link, levels[index])).concat(partners.map(peerLine));
     path.setAttribute('d', segments.join(' '));
     if (identityPath) identityPath.setAttribute('d', identityLinks.map(peerLine).join(' '));
-    if (reportedPath) reportedPath.setAttribute('d', reportedLinks.map((link) => familyLine(link, 0.72)).join(' '));
+    if (reportedPath) reportedPath.setAttribute('d', reportedLinks.map((link) => {
+      const sharedChild = link.length === 2 && links.some(([parent, child, ...rest]) =>
+        !rest.length && parent !== link[0] && child === link[1]);
+      return familyLine(link, 0.72, sharedChild);
+    }).join(' '));
     if (continuationPath) continuationPath.setAttribute('d', continuationLinks.map((link) => familyLine(link)).join(' '));
     if (hint?.hasAttribute('data-scroll-hint')) hint.hidden = scroller.scrollWidth <= scroller.clientWidth;
   }

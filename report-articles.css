@@ -74,6 +74,9 @@
 }
 
 .gloria-chart .gt { width: var(--chart-width); max-width: none; }
+@media (min-width: 1100px) {
+  .gloria-fit[aria-labelledby="banta-tree"] .trees { margin-inline: -28px; }
+}
 .gloria-chart .gt-grid {
   grid-template-columns: repeat(var(--chart-columns), minmax(0, 1fr));
   gap: 44px 6px;
